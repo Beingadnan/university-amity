@@ -45,6 +45,16 @@ A prospectus you can use: every Amity Online programme, its real fee and its rul
 - Fee explorer: plan picker (Pay once, Yearly, Per semester, Monthly EMI; navy when chosen) and level picker. Rows show what you pay each time, number of payments, Amity's effective total with the struck list price, and the saving in green ("No saving" for per semester). Mobile: each row becomes a card with labelled figures.
 - The full every-plan table stays in the HTML inside "See every plan in one table" for search engines and no-JS.
 
+## Specialisation picker (programme pages)
+- Chips grouped by theme (Core management, Data and technology, Global business, Industry, Leadership and pathways; anything else in "More options"); one group shows no headings. The chosen chip turns navy with a gold check.
+- A navy "Your pick" card names "Online MBA in …", shows duration and the standard EMI, warns that some specialisations cost more, and its gold button fills that specialisation into the enquiry form.
+- Phones and tablets: the card shrinks to name and button and stays pinned above the sticky counselling bar while scrolling the chips.
+
+## Footer
+- Navy. Top: a closing line ("Your Amity Online degree starts with one free call.") and the gold counselling button to #enquire.
+- Grid: Success Mentorix column (partner line in bold, full "not the official website" disclaimer, call and WhatsApp links when numbers are set), then After graduation, After 12th and Useful links.
+- Bottom bar: copyright, privacy policy, fee-check date. Under it a large faded "Success Mentorix" wordmark (never "Amity", so the site never reads as Amity's own).
+
 ## Motion
 - One reveal per section (opacity + 12px rise), figure swaps in the fee planner, step bar in the form.
 - All of it off under `prefers-reduced-motion`.

@@ -1,12 +1,11 @@
 import Image from "next/image";
-import { counsellor, UNIVERSITY } from "@/content/programmes";
 import Link from "next/link";
 
 export default function SiteHeader() {
   return (
     <>
       <div className="announce">
-        <p>Free counselling by {counsellor.company}, an admission partner of {UNIVERSITY}.</p>
+        <p>Admissions open for the next Amity Online session. Counselling is free.</p>
       </div>
       <header className="hdr">
         <div className="container hdr__row">

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { bySlug, eligibilityOptions, faqsFor, inr, longDate, programmes, recognition, SITE_URL, UNIVERSITY, VERIFIED_ON } from "@/content/programmes";
+import { bySlug, eligibilityOptions, faqsFor, inr, longDate, programmes, SITE_URL, UNIVERSITY, VERIFIED_ON } from "@/content/programmes";
 import QuickLeadForm from "@/components/QuickLeadForm";
 import { otpEnabled } from "@/lib/otp";
 import EligibilityCheck from "@/components/EligibilityCheck";
@@ -11,6 +11,8 @@ import PageEffects from "@/components/PageEffects";
 import StickyBar from "@/components/StickyBar";
 import JsonLd from "@/components/JsonLd";
 import Icon from "@/components/Icon";
+import SpecPicker from "@/components/SpecPicker";
+import WhyAmity from "@/components/WhyAmity";
 
 export function generateStaticParams() {
   return programmes.map((p) => ({ slug: p.slug }));
@@ -32,7 +34,6 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
   };
 }
 
-const specTints = ["t-gold", "t-blue", "t-green", "t-rose", "t-violet", "t-teal"];
 
 export default async function ProgrammePage({ params }: PageProps<"/[slug]">) {
   const { slug } = await params;
@@ -134,17 +135,9 @@ export default async function ProgrammePage({ params }: PageProps<"/[slug]">) {
             <div className="spec-panel">
               <div className="spec-panel__head">
                 <h2 id="sp-h" className="sec__h">Choose from {p.specialisations.length} in-demand specialisations</h2>
-                <p className="muted">Some cost more than the standard fee. Your counsellor confirms the fee for yours.</p>
+                <p className="muted">Tap one to see it in your plan, then ask a counsellor about it.</p>
               </div>
-              <ul className="spec-grid">
-                {p.specialisations.map((s, i) => (
-                  <li key={s} className={`spec-card ${specTints[i % specTints.length]}`}>
-                    <span className="spec-card__band" aria-hidden="true"><Icon name="cap" size={26} /></span>
-                    <span className="spec-card__name">{s}</span>
-                    <span className="spec-card__meta"><Icon name="calendar" size={16} /> {p.years * 12} months</span>
-                  </li>
-                ))}
-              </ul>
+              <SpecPicker slug={p.slug} short={p.short} years={p.years} emi={inr(p.emi.instalment)} specialisations={p.specialisations} />
             </div>
           </section>
         )}
@@ -196,20 +189,7 @@ export default async function ProgrammePage({ params }: PageProps<"/[slug]">) {
         </section>
 
         {/* Why */}
-        <section className="why" aria-labelledby="why-h" data-reveal>
-          <div className="container">
-            <h2 id="why-h" className="sec__h sec__h--light">Why students choose Amity University Online</h2>
-            <ul className="why-grid">
-              {recognition.map((r, i) => (
-                <li key={r.name} className="why-card">
-                  <span className="why-card__ic"><Icon name={(["shield", "globe", "globe", "check"] as const)[i]} size={26} /></span>
-                  <b>{r.name}</b>
-                  <p>{r.detail}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <WhyAmity degree={p.name} />
 
         {/* Admission process */}
         <section className="container sec" aria-labelledby="ad-h" data-reveal>

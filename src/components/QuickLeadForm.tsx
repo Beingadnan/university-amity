@@ -121,7 +121,7 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
   useEffect(() => {
     readTracking();
     const onPrefill = (e: Event) => {
-      const d = (e as CustomEvent<{ qualification?: string; slug: string }>).detail;
+      const d = (e as CustomEvent<{ qualification?: string; slug: string; specialisation?: string }>).detail;
       if (!d || !d.slug) return;
       if (programme) {
         if (d.slug !== programme.slug) return;
@@ -134,6 +134,8 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
         }
       }
       if (d.qualification) setQual(d.qualification);
+      const specs = programme?.specialisations ?? choices?.find((c) => c.slug === d.slug)?.specialisations;
+      if (d.specialisation && specs?.includes(d.specialisation)) setSpec(d.specialisation);
     };
     window.addEventListener(PREFILL_EVENT, onPrefill);
     return () => window.removeEventListener(PREFILL_EVENT, onPrefill);

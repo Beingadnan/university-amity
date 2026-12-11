@@ -7,7 +7,7 @@ import Icon from "./Icon";
  * "Why Amity" bento. Every figure is Amity's own published claim (see amityFacts); the small
  * interface drawings are illustrations of the feature, not screenshots or real student data.
  */
-export default function WhyAmity() {
+export default function WhyAmity({ degree }: { degree?: string } = {}) {
   const f = amityFacts;
   return (
     <section className="why" aria-labelledby="why-h" data-reveal>
@@ -31,7 +31,7 @@ export default function WhyAmity() {
           <li className="tile">
             <div className="art art--cert">
               <Image src="/brand/amity-university-online.svg" alt="Amity University Online" width={122} height={40} unoptimized className="cert__amity" />
-              <span className="cert__deg" aria-hidden="true">Online degree programmes</span>
+              <span className="cert__deg" aria-hidden="true">{degree ?? "Online degree programmes"}</span>
               <span className="cert__line" aria-hidden="true" />
               <span className="cert__by">Entitled by</span>
               <Image src="/brand/ugc-logo.png" alt="University Grants Commission" width={364} height={80} unoptimized className="cert__ugc" />
