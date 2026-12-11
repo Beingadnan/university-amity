@@ -1,0 +1,38 @@
+import type { Metadata, Viewport } from "next";
+import Script from "next/script";
+import { Inter } from "next/font/google";
+import "./globals.css";
+import { SITE_URL } from "@/content/programmes";
+
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["400", "600", "800"], display: "swap" });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Amity University Online admissions", template: "%s | Amity Online admissions" },
+  description: "Fees, eligibility and free admission counselling for every Amity University Online programme.",
+  openGraph: { siteName: "Amity Online admissions by Success Mentorix", locale: "en_IN", type: "website" },
+  robots: { index: true, follow: true },
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = { themeColor: "#1A325D" };
+
+const gadsId = process.env.NEXT_PUBLIC_GADS_ID;
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en-IN" className={inter.variable}>
+      <body>
+        {children}
+        {gadsId && /^AW-\d+$/.test(gadsId) && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gadsId}`} strategy="afterInteractive" />
+            <Script id="gtag-init" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gadsId}');`}
+            </Script>
+          </>
+        )}
+      </body>
+    </html>
+  );
+}
