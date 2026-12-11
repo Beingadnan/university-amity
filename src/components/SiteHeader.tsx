@@ -1,11 +1,15 @@
 import Image from "next/image";
+import Offer from "./Offer";
+import { offer } from "@/content/programmes";
 import Link from "next/link";
 
 export default function SiteHeader() {
   return (
     <>
       <div className="announce">
-        <p>Admissions open for the next Amity Online session. Counselling is free.</p>
+        <Offer endsAt={offer.endsAt} fallback={<p>Admissions open for the {offer.session} session. Counselling is free.</p>}>
+          <p>Get {offer.headline}.<span className="announce__more"> Admissions open for the {offer.session} session.</span> <span className="announce__tag">Ends {offer.endsLabel}</span></p>
+        </Offer>
       </div>
       <header className="hdr">
         <div className="container hdr__row">

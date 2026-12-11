@@ -1,4 +1,4 @@
-import { amityFacts, FACTS_CHECKED_ON, longDate } from "@/content/programmes";
+import { amityFacts } from "@/content/programmes";
 import Image from "next/image";
 import CountUp from "./CountUp";
 import Icon from "./Icon";
@@ -90,9 +90,6 @@ export default function WhyAmity({ degree }: { degree?: string } = {}) {
           </li>
         </ul>
 
-        <p className="why__src">
-          Figures as published by Amity on <a href={f.source} rel="noopener" target="_blank">amityonline.com</a>, checked {longDate(FACTS_CHECKED_ON)}. Illustrations show features, not real student data.
-        </p>
       </div>
     </section>
   );

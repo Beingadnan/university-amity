@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { counsellor, inr, programmes, SITE_URL, UNIVERSITY, type Programme } from "@/content/programmes";
+import { amityFacts, counsellor, inr, offer, programmes, SITE_URL, UNIVERSITY, type Programme } from "@/content/programmes";
+import Offer from "@/components/Offer";
 import QuickLeadForm from "@/components/QuickLeadForm";
 import { otpEnabled } from "@/lib/otp";
 import ProgrammeFinder from "@/components/ProgrammeFinder";
@@ -28,6 +29,7 @@ const homeFaqs = [
   { q: "Which Amity online course has the lowest fee?", a: `The online ${cheapest.short} and BA, at ${inr(cheapest.oneTime)} paid once, or ${inr(cheapest.emi.instalment)} a month on no-cost EMI.` },
   { q: "Can I pay Amity Online fees in EMI?", a: `Yes. Every programme on this site has a 24-month no-cost EMI at 0% interest, from ${inr(lowestEmi)} a month.` },
   { q: "Can I study while working?", a: "The programmes are taught online, so many students study alongside a job. Your counsellor can tell you how classes are scheduled for your programme." },
+  { q: "Does Amity Online help with placements?", a: `Amity offers placement assistance: career coaches, an AI resume builder, mock interviews and job matching with ${amityFacts.hiringPartners}+ hiring partners. It is assistance, not a guaranteed job.` },
   { q: "Are you Amity University?", a: `No. ${counsellor.company} is an admission counselling partner of ${UNIVERSITY}. Counselling is free, you apply on Amity's official portal, and you pay fees to Amity directly.` },
 ];
 
@@ -97,6 +99,9 @@ export default function Home() {
                 <li><span className="badges__ic"><Icon name="rupee" /></span><span><b>No-cost EMI</b><small>From {inr(lowestEmi)} a month</small></span></li>
                 <li><span className="badges__ic"><Icon name="shield" /></span><span><b>UGC-entitled</b><small>WASC and QAA accredited</small></span></li>
               </ul>
+<Offer endsAt={offer.endsAt}>
+                <p className="offerpill">{offer.headline}, ends {offer.endsLabel}</p>
+              </Offer>
               <p className="okpill"><Icon name="check" size={18} /> Free admission counselling, no charges</p>
             </div>
             <div className="hero-card__form" id="enquire">
@@ -104,7 +109,7 @@ export default function Home() {
                 choices={choices}
                 heading="Get free counselling for Amity Online"
                 subheading="Know your exact fee, eligibility and the next session date."
-                bullets={["No-cost EMI options", "UGC-entitled degrees", "100% online learning", "Free, no-obligation call"]}
+                bullets={["No-cost EMI options", "Placement assistance", "UGC-entitled degrees", "Free, no-obligation call"]}
               />
             </div>
           </div>

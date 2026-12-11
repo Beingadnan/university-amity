@@ -51,7 +51,6 @@ export default function CounsellorSteps() {
           <h3 className="hstep__h">Apply on the official portal</h3>
           <p>You apply and pay on Amity&rsquo;s own portal. We guide you through each screen.</p>
           <div className="hart hart--portal" aria-hidden="true">
-            <span className="hart__url">amityonline.com</span>
             <span className="hart__done"><Icon name="check" size={14} /> Application submitted</span>
           </div>
         </li>

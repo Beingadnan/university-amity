@@ -327,6 +327,18 @@ export const amityFacts = {
   source: "https://amityonline.com",
 };
 
+/**
+ * Current Amity offer, as stated on amityonline.com on 11 Dec 2026: "Get 30% Scholarship on First Semester
+ * Fee. Early-Bird Scholarship Ends 13th December." Everything that shows it hides itself after endsAt.
+ * When Amity extends or changes the offer, update these fields (and endsAt) here only.
+ */
+export const offer = {
+  headline: "30% scholarship on your first-semester fee",
+  session: "Jan '27",
+  endsAt: "2026-12-13T23:59:59+05:30",
+  endsLabel: "13 Dec",
+};
+
 export const counsellor = {
   company: "Success Mentorix",
   site: "https://successmentorix.com",
@@ -410,6 +422,7 @@ export function faqsFor(x: Programme): { q: string; a: string }[] {
     { q: `Who can apply for the online ${x.short}?`, a: `${x.eligibility}${x.eligibilityNote ? " " + x.eligibilityNote : ""}` },
     { q: `How long is the online ${x.short}?`, a: `${x.years} years, in ${x.years * 2} semesters, studied fully online.` },
     { q: `Is the Amity Online ${x.short} valid?`, a: "Amity University Online is entitled by the UGC to award online degrees, which Amity states are equivalent to on-campus degrees. It is also accredited by WASC (USA) and QAA (UK)." },
+    { q: "Does Amity Online help with placements?", a: `Amity offers placement assistance: career coaches, an AI resume builder, mock interviews and job matching with ${amityFacts.hiringPartners}+ hiring partners. It is assistance, not a guaranteed job.` },
     { q: "Do you charge for counselling?", a: "No. Success Mentorix counselling is free, and you pay your programme fee to Amity University Online directly." },
   ];
 }

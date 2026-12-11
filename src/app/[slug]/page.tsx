@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { bySlug, eligibilityOptions, faqsFor, inr, longDate, programmes, SITE_URL, UNIVERSITY, VERIFIED_ON } from "@/content/programmes";
+import { bySlug, eligibilityOptions, faqsFor, inr, longDate, offer, programmes, SITE_URL, UNIVERSITY, VERIFIED_ON } from "@/content/programmes";
 import QuickLeadForm from "@/components/QuickLeadForm";
 import { otpEnabled } from "@/lib/otp";
 import EligibilityCheck from "@/components/EligibilityCheck";
@@ -13,6 +13,7 @@ import JsonLd from "@/components/JsonLd";
 import Icon from "@/components/Icon";
 import SpecPicker from "@/components/SpecPicker";
 import WhyAmity from "@/components/WhyAmity";
+import Offer from "@/components/Offer";
 
 export function generateStaticParams() {
   return programmes.map((p) => ({ slug: p.slug }));
@@ -99,6 +100,9 @@ export default async function ProgrammePage({ params }: PageProps<"/[slug]">) {
                 <li><span className="badges__ic"><Icon name="rupee" /></span><span><b>No-cost EMI</b><small>From {inr(p.emi.instalment)} a month</small></span></li>
                 <li><span className="badges__ic"><Icon name="laptop" /></span><span><b>100% online</b><small>Study from anywhere</small></span></li>
               </ul>
+<Offer endsAt={offer.endsAt}>
+                <p className="offerpill">{offer.headline}, ends {offer.endsLabel}</p>
+              </Offer>
               <p className="okpill"><Icon name="check" size={18} /> Free admission counselling, no charges</p>
             </div>
             <div className="hero-card__form" id="enquire">
@@ -106,7 +110,7 @@ export default async function ProgrammePage({ params }: PageProps<"/[slug]">) {
                 programme={formProgramme}
                 heading={`Get free counselling for Online ${p.abbr ?? p.short}`}
                 subheading="Know your exact fee, eligibility and the next session date."
-                bullets={["No-cost EMI options", "UGC-entitled degree", "100% online learning", "Free, no-obligation call"]}
+                bullets={["No-cost EMI options", "Placement assistance", "UGC-entitled degree", "Free, no-obligation call"]}
               />
             </div>
           </div>
@@ -145,6 +149,9 @@ export default async function ProgrammePage({ params }: PageProps<"/[slug]">) {
         {/* Fees */}
         <section className="container sec" id="fees" aria-labelledby="fee-h" data-reveal>
           <h2 id="fee-h" className="sec__h">Amity Online {p.abbr ?? p.short} fee structure and EMI options</h2>
+          <Offer endsAt={offer.endsAt}>
+            <p className="offer-note"><span className="offer-note__tag">Early-bird</span> <span><b>{offer.headline}</b> when you apply by {offer.endsLabel}. Your counsellor confirms how it applies to your payment plan.</span></p>
+          </Offer>
           <div className="fees-grid">
             <div className="fee-card fee-card--gold">
               <span className="fee-card__label">One-time payment</span>

@@ -56,6 +56,12 @@ body { font-family: var(--font-body); color: var(--color-ink); }
 .badges__ic { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--color-accent); color: var(--color-accent-ink); }
 .badges b { display: block; font-size: var(--text-sm); color: var(--color-on-night); }
 .badges small { display: block; font-size: var(--text-xs); color: var(--color-on-night-2); }
+@media (max-width: 40rem) { .announce__more { display: none; } }
+.announce__tag { display: inline-block; margin-left: var(--space-xs); padding: 1px 10px; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font-size: var(--text-xs); white-space: nowrap; }
+.offerpill { display: flex; width: fit-content; align-items: center; margin-top: var(--space-lg); padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 800; font-size: var(--text-sm); }
+.offerpill + .okpill { margin-top: var(--space-xs); }
+.offer-note { margin-top: var(--space-md); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-sm); margin-bottom: var(--space-lg); padding: var(--space-sm) var(--space-md); border-radius: 14px; background: var(--color-gold-soft); border: 1px solid color-mix(in oklab, var(--color-accent) 60%, transparent); color: var(--color-ink); font-size: var(--text-sm); }
+.offer-note__tag { padding: 2px 10px; border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-accent); font-weight: 800; font-size: var(--text-xs); }
 .okpill { display: inline-flex; align-items: center; gap: var(--space-xs); margin-top: var(--space-lg); padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); background: var(--color-green); color: var(--color-paper); font-size: var(--text-sm); font-weight: 600; }
 .hero-card__form { position: relative; scroll-margin-top: 100px; }
 @media (max-width: 64rem) {
@@ -240,8 +246,6 @@ select.qf__in { appearance: none; background-image: linear-gradient(45deg, trans
 .tile--rank { align-content: end; }
 .tile .tile__rank { display: flex; align-items: start; font: 800 clamp(3.5rem, 3vw + 2rem, 5rem)/0.9 var(--font-display); letter-spacing: -0.04em; color: var(--color-accent); }
 .tile__rank span { font-size: 0.45em; margin-top: 0.2em; }
-.why__src { margin-top: var(--space-lg); font-size: var(--text-xs); color: var(--color-on-night-2); }
-.why__src a { color: var(--color-on-night); }
 
 /* Mini interface drawings inside tiles */
 .art { display: grid; gap: var(--space-xs); min-height: 128px; margin-bottom: var(--space-sm); padding: var(--space-md); border-radius: 16px; background: color-mix(in oklab, var(--color-on-night) 7%, transparent); border: 1px solid color-mix(in oklab, var(--color-on-night) 10%, transparent); font-size: var(--text-xs); }
@@ -297,7 +301,6 @@ select.qf__in { appearance: none; background-image: linear-gradient(45deg, trans
 .hart__row span { font-weight: 700; color: var(--color-ink-2); }
 .hart__check { display: flex; align-items: center; gap: var(--space-xs); padding: 6px 10px; border-radius: 10px; background: var(--color-paper); font-weight: 600; }
 .hart__check svg { color: var(--color-green); }
-.hart__url { justify-self: start; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--color-paper); border: 1px solid var(--color-rule); color: var(--color-muted); }
 .hart__done { display: flex; align-items: center; gap: var(--space-xs); padding: 10px 12px; border-radius: 10px; background: var(--color-green-soft); color: var(--color-green-ink); font-weight: 700; }
 .hart--msg { justify-items: start; }
 .hart__bubble { max-width: 92%; padding: 8px 12px; border-radius: 14px 14px 14px 4px; background: var(--color-ink); color: var(--color-paper); line-height: 1.4; }

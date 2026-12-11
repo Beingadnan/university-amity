@@ -32,7 +32,7 @@ A prospectus you can use: every Amity Online programme, its real fee and its rul
 
 ## Why Amity (home)
 - Navy band with a bento of tiles: one gold stat tile (2,50,000+ learners, count-up, with countries, hiring partners and years), then tiles that each pair a small drawn interface (degree card, accreditation chips, AI tutor chat, class schedule, career tools) with a heading and one line, and a #8 QS rank tile.
-- Every figure is Amity's own published claim from `amityFacts` in `src/content/programmes.ts`, with the source line under the bento. Drawings show features, never real students, names or results.
+- Every figure is Amity's own published claim from `amityFacts` in `src/content/programmes.ts`. Drawings show features, never real students, names or results.
 - Count-ups render the final number on the server and animate only when scrolled into view, never under reduced motion.
 
 ## Counsellor steps (home)
@@ -54,6 +54,10 @@ A prospectus you can use: every Amity Online programme, its real fee and its rul
 - Navy. Top: a closing line ("Your Amity Online degree starts with one free call.") and the gold counselling button to #enquire.
 - Grid: Success Mentorix column (partner line in bold, full "not the official website" disclaimer, call and WhatsApp links when numbers are set), then After graduation, After 12th and Useful links.
 - Bottom bar: copyright, privacy policy, fee-check date. Under it a large faded "Success Mentorix" wordmark (never "Amity", so the site never reads as Amity's own).
+
+## Offers
+- The current Amity offer lives in `offer` in `src/content/programmes.ts` (headline, session, end date). It shows in the top bar (with an "Ends …" tag), as a gold pill in the hero, and as an "Early-bird" note above fee sections. Every place is wrapped in `<Offer>`, which hides it after the end date; the top bar falls back to the session line.
+- Never state a rupee saving for the offer unless Amity states it per plan; the counsellor confirms how it applies.
 
 ## Motion
 - One reveal per section (opacity + 12px rise), figure swaps in the fee planner, step bar in the form.

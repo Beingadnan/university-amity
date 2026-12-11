@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { inr, longDate, programmes, SITE_URL, VERIFIED_ON } from "@/content/programmes";
+import { inr, longDate, offer, programmes, SITE_URL, VERIFIED_ON } from "@/content/programmes";
+import Offer from "@/components/Offer";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import QuickLeadForm from "@/components/QuickLeadForm";
@@ -51,6 +52,9 @@ export default function FeesPage() {
         </section>
 
         <section className="container sec fees-top" aria-labelledby="fx-h">
+          <Offer endsAt={offer.endsAt}>
+            <p className="offer-note"><span className="offer-note__tag">Early-bird</span> <span><b>{offer.headline}</b> when you apply by {offer.endsLabel}. Your counsellor confirms how it applies to your payment plan.</span></p>
+          </Offer>
           <ul className="fee-facts">
             <li className="fee-fact fee-fact--gold">
               <small>Lowest fee</small>
