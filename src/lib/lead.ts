@@ -1,4 +1,7 @@
 import { bySlug, type Level } from "@/content/programmes";
+import { normalisePhone, phoneProblem } from "@/lib/phone";
+
+export { normalisePhone };
 
 export const QUALIFICATIONS: Record<Level, readonly string[]> = {
   UG: ["Studying in 12th", "12th pass", "Already a graduate"],
@@ -24,14 +27,9 @@ export type Lead = {
 export type ValidationResult = { ok: true; lead: Lead; spam: boolean } | { ok: false; field: string; message: string };
 
 const NAME_RE = /^[\p{L}][\p{L} .'-]{1,59}$/u;
-const PHONE_RE = /^[6-9]\d{9}$/;
 
 function str(v: unknown, max: number): string {
   return typeof v === "string" ? v.trim().slice(0, max) : "";
-}
-
-export function normalisePhone(raw: string): string {
-  return raw.replace(/[\s-]/g, "").replace(/^(\+91|0091|91|0)(?=[6-9]\d{9}$)/, "");
 }
 
 /** Server-side validation. The browser runs the same checks for speed, but only this one is trusted. */
@@ -57,7 +55,8 @@ export function validateLead(body: unknown): ValidationResult {
   if (!NAME_RE.test(name)) return { ok: false, field: "name", message: "Enter your name in letters, as on your marksheet." };
 
   const phone = normalisePhone(str(b.phone, 20));
-  if (!PHONE_RE.test(phone)) return { ok: false, field: "phone", message: "Enter a 10-digit Indian mobile number." };
+  const phoneErr = phoneProblem(phone);
+  if (phoneErr) return { ok: false, field: "phone", message: phoneErr };
 
   if (b.consent !== true) return { ok: false, field: "consent", message: "Tick the box so a counsellor may call you." };
 

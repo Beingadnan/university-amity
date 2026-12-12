@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { NOT_SURE, QUALIFICATIONS } from "@/lib/lead";
+import { phoneInputValue, phoneProblem } from "@/lib/phone";
 import type { Level } from "@/content/programmes";
 
 export type QuickProgramme = { slug: string; short: string; level: Level; specialisations?: string[] };
@@ -74,10 +75,12 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
     return () => clearTimeout(t);
   }, [cooldown]);
 
-  const cleanPhone = phone.replace(/[\s-]/g, "").replace(/^(\+91|91|0)(?=[6-9]\d{9}$)/, "");
+  const cleanPhone = phone;
 
   function onPhoneChange(v: string) {
-    setPhone(v);
+    const next = phoneInputValue(v);
+    setPhone(next);
+    if (error?.field === "phone" && !phoneProblem(next)) setError(null);
     if (otpState !== "idle") {
       setOtpState("idle");
       setCode("");
@@ -85,7 +88,7 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
   }
 
   async function sendCode() {
-    if (!/^[6-9]\d{9}$/.test(cleanPhone)) return setError({ field: "phone", message: "Enter a 10-digit Indian mobile number." });
+    { const pe = phoneProblem(cleanPhone); if (pe) return setError({ field: "phone", message: pe }); }
     setError(null);
     setOtpState("sending");
     try {
@@ -150,7 +153,7 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!/^[\p{L}][\p{L} .'-]{1,59}$/u.test(name.trim())) return setError({ field: "name", message: "Enter your name in letters, as on your marksheet." });
-    if (!/^[6-9]\d{9}$/.test(cleanPhone)) return setError({ field: "phone", message: "Enter a 10-digit Indian mobile number." });
+    { const pe = phoneProblem(cleanPhone); if (pe) return setError({ field: "phone", message: pe }); }
     if (otp && otpState !== "verified") return setError({ field: "otp", message: otpState === "idle" ? "Tap Get OTP to verify your mobile number." : `Enter the code from the ${otpVia} message and tap Verify.` });
     if (!current) return setError({ field: "course", message: "Choose a programme." });
     if (current.specialisations?.length && !spec) return setError({ field: "specialisation", message: "Choose a specialisation, or Not sure yet." });
@@ -206,7 +209,7 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
         <label className="visually-hidden" htmlFor={`${id}-phone`}>Mobile number</label>
         <div className={`qf__phone${otpState === "verified" ? " is-verified" : ""}`}>
           <span aria-hidden="true">+91</span>
-          <input className="qf__in" id={`${id}-phone`} name="phone" type="tel" inputMode="numeric" autoComplete="tel-national" maxLength={14} placeholder="Mobile number" value={phone} onChange={(e) => onPhoneChange(e.target.value)} readOnly={otpState === "verified"} aria-invalid={err("phone") ? true : undefined} aria-describedby={described("phone")} />
+          <input className="qf__in" id={`${id}-phone`} name="phone" type="tel" inputMode="numeric" autoComplete="tel-national" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" value={phone} onChange={(e) => onPhoneChange(e.target.value)} onBlur={() => { const pe = phone ? phoneProblem(phone) : null; if (pe) setError({ field: "phone", message: pe }); }} readOnly={otpState === "verified"} aria-invalid={err("phone") ? true : undefined} aria-describedby={described("phone")} />
           {otp && otpState === "verified" && <span className="qf__ok">Verified</span>}
           {otp && (otpState === "idle" || otpState === "sending") && (
             <button type="button" className="qf__otpbtn" onClick={sendCode} disabled={otpState === "sending"} aria-busy={otpState === "sending" || undefined}>
