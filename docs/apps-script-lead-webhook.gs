@@ -15,6 +15,7 @@
  * columns (A-T and AC-AF); the formula columns (U-AB, AG) fill themselves from row 2.
  */
 var GOOGLE_LEADS_TAB = 'Google Leads';
+var DUPLICATE_WINDOW_MS = 24 * 60 * 60 * 1000; // same phone within 24 hours = duplicate
 
 function doPost(e) {
   var out = function (obj) {
@@ -32,6 +33,10 @@ function doPost(e) {
     try {
       var sh = SpreadsheetApp.getActive().getSheetByName(GOOGLE_LEADS_TAB);
       if (!sh) return out({ ok: false, error: 'no tab' });
+
+      // Duplicate check: the website's own limit is per server copy, so this is the reliable one.
+      var phone10 = String(l.phone || '').replace(/\D/g, '').slice(-10);
+      if (isRecentPhone_(phone10)) return out({ ok: true, duplicate: true });
 
       // Next free row = first row after the last filled Lead ID (column P). Formula columns are
       // filled from row 2 down, so getLastRow() would point past the real data.
@@ -64,6 +69,7 @@ function doPost(e) {
       ]]);
       // AC-AF: Email, Campaign, Form ID, Consent
       sh.getRange(row, 29, 1, 4).setValues([['', clean_(t.utm_campaign || ''), 'Website', 'Yes']]);
+      rememberPhone_(phone10);
     } finally {
       lock.releaseLock();
     }
@@ -72,6 +78,27 @@ function doPost(e) {
   } catch (err) {
     return out({ ok: false, error: 'server' });
   }
+}
+
+/** Phones saved in the last 24 hours, kept as a small JSON map in script properties. */
+function recentPhones_() {
+  var raw = PropertiesService.getScriptProperties().getProperty('RECENT_PHONES');
+  var map = {};
+  try { map = raw ? JSON.parse(raw) : {}; } catch (e) { map = {}; }
+  var now = Date.now();
+  Object.keys(map).forEach(function (k) { if (now - map[k] > DUPLICATE_WINDOW_MS) delete map[k]; });
+  return map;
+}
+
+function isRecentPhone_(phone10) {
+  return phone10.length === 10 && Object.prototype.hasOwnProperty.call(recentPhones_(), phone10);
+}
+
+function rememberPhone_(phone10) {
+  if (phone10.length !== 10) return;
+  var map = recentPhones_();
+  map[phone10] = Date.now();
+  PropertiesService.getScriptProperties().setProperty('RECENT_PHONES', JSON.stringify(map));
 }
 
 /** Run once from the editor: creates the shared secret (or shows the existing one). */

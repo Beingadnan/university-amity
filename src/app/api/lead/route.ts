@@ -93,6 +93,9 @@ export async function POST(req: NextRequest) {
       console.error("[lead] webhook rejected", res.status, text.slice(0, 200));
       return json(502, { error: "We could not save your request just now. Please try again in a minute." });
     }
+    // The sheet already has this number from the last 24 hours: success for the visitor, but no
+    // lead ID, so the thank-you page does not count a second Google Ads conversion.
+    if (text.includes('"duplicate":true')) return json(200, { ok: true, duplicate: true });
   } catch (err) {
     console.error("[lead] webhook failed", err instanceof Error ? err.message : err);
     return json(502, { error: "We could not save your request just now. Please try again in a minute." });

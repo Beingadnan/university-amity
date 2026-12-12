@@ -20,12 +20,12 @@ export function phoneInputValue(raw: string): string {
   return d.slice(0, 10);
 }
 
-const MESSAGE = "Enter a valid 10-digit Indian mobile number.";
+const MESSAGE = "This number doesn't look right. Please check and enter your mobile number again.";
 
 /** Returns an error message, or null when the number passes. Expects a normalised number. */
 export function phoneProblem(phone: string): string | null {
   if (!/^\d{10}$/.test(phone)) return "Enter a 10-digit Indian mobile number.";
-  if (!/^[6-9]/.test(phone)) return "Indian mobile numbers start with 6, 7, 8 or 9.";
+  if (!/^[6-9]/.test(phone)) return MESSAGE;
   if (/(\d)\1{6}/.test(phone)) return MESSAGE; // 7 or more of the same digit in a row (9999999999, 9000000012)
   if (/^(\d\d)\1{4}$/.test(phone)) return MESSAGE; // 9898989898
   if (/^(\d{5})\1$/.test(phone)) return MESSAGE; // 9876598765, 6000060000

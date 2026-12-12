@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { CONVERSION_KEY } from "./QuickLeadForm";
+import { CONVERSION_KEY, CONVERSION_PHONE_KEY } from "./QuickLeadForm";
 
 type Gtag = (...args: unknown[]) => void;
 type GtagWindow = Window & { dataLayer?: unknown[]; gtag?: Gtag };
@@ -17,9 +17,12 @@ export default function ConversionPing() {
     const label = process.env.NEXT_PUBLIC_GADS_LEAD_LABEL;
     if (!id || !label) return;
     let leadId: string | null = null;
+    let phone: string | null = null;
     try {
       leadId = sessionStorage.getItem(CONVERSION_KEY);
+      phone = sessionStorage.getItem(CONVERSION_PHONE_KEY);
       sessionStorage.removeItem(CONVERSION_KEY);
+      sessionStorage.removeItem(CONVERSION_PHONE_KEY);
     } catch {}
     if (!leadId) return;
     const w = window as GtagWindow;
@@ -31,6 +34,8 @@ export default function ConversionPing() {
         // eslint-disable-next-line prefer-rest-params
         w.dataLayer!.push(arguments);
       };
+    // Enhanced conversions for leads: gtag hashes the number (SHA-256) in the browser before sending it.
+    if (phone && /^\+91[6-9]\d{9}$/.test(phone)) gtag("set", "user_data", { phone_number: phone });
     gtag("event", "conversion", { send_to: `${id}/${label}`, transaction_id: leadId });
   }, []);
   return null;

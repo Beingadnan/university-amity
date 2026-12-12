@@ -28,6 +28,8 @@ export const PREFILL_EVENT = "lead:prefill";
 export const CONVERSION_KEY = "sm_conversion";
 /** Set once a lead is saved, so the pop-up form never asks again in this visit. */
 export const LEAD_DONE_KEY = "sm_lead_done";
+/** Phone in +91 form, kept only until the thank-you page sends it (hashed by gtag) for enhanced conversions. */
+export const CONVERSION_PHONE_KEY = "sm_conversion_phone";
 
 function readTracking(): Record<string, string> {
   if (typeof window === "undefined") return {};
@@ -179,8 +181,13 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
       // No lead ID means the server did not save a new lead (repeat number, bot, dry run): count nothing.
       try {
         sessionStorage.setItem(LEAD_DONE_KEY, "1");
-        if (data.leadId) sessionStorage.setItem(CONVERSION_KEY, data.leadId);
-        else sessionStorage.removeItem(CONVERSION_KEY);
+        if (data.leadId) {
+          sessionStorage.setItem(CONVERSION_KEY, data.leadId);
+          sessionStorage.setItem(CONVERSION_PHONE_KEY, `+91${cleanPhone}`);
+        } else {
+          sessionStorage.removeItem(CONVERSION_KEY);
+          sessionStorage.removeItem(CONVERSION_PHONE_KEY);
+        }
       } catch {}
       router.push(`/thank-you?p=${encodeURIComponent(current.slug)}`);
     } catch {
@@ -269,7 +276,7 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
 
         <label className="qf__consent">
           <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-          <span>I agree that a counsellor may call, SMS or WhatsApp me about this enquiry.</span>
+          <span>I agree that a counsellor may call, SMS or WhatsApp me about this enquiry, and that my number may be used in scrambled form to measure ads.</span>
         </label>
 
         <button type="submit" className="pillbtn pillbtn--gold qf__submit" aria-busy={busy || undefined} disabled={busy}>
