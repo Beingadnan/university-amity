@@ -20,11 +20,11 @@ export function phoneInputValue(raw: string): string {
   return d.slice(0, 10);
 }
 
-const MESSAGE = "This number doesn't look right. Please check and enter your mobile number again.";
+const MESSAGE = "Please enter a valid 10-digit mobile number.";
 
 /** Returns an error message, or null when the number passes. Expects a normalised number. */
 export function phoneProblem(phone: string): string | null {
-  if (!/^\d{10}$/.test(phone)) return "Enter a 10-digit Indian mobile number.";
+  if (!/^\d{10}$/.test(phone)) return MESSAGE;
   if (!/^[6-9]/.test(phone)) return MESSAGE;
   if (/(\d)\1{6}/.test(phone)) return MESSAGE; // 7 or more of the same digit in a row (9999999999, 9000000012)
   if (/^(\d\d)\1{4}$/.test(phone)) return MESSAGE; // 9898989898

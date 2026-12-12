@@ -196,7 +196,11 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
     }
   }
 
-  const described = (f: string) => (err(f) ? `${id}-err` : undefined);
+  const described = (f: string) => (err(f) ? `${id}-err-${f}` : undefined);
+  /** The message sits right under the field it is about, so the visitor sees what to fix. */
+  const fieldErr = (f: string) =>
+    err(f) ? <p className="qf__fielderr" id={`${id}-err-${f}`} role="alert">{err(f)}</p> : null;
+  const formLevel = error && (error.field === "form" || error.field === "consent") ? error.message : "";
 
   return (
     <form ref={formRef} className="qf" onSubmit={submit} noValidate aria-labelledby={`${id}-h`}>
@@ -212,9 +216,10 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
       <div className="qf__body">
         <label className="visually-hidden" htmlFor={`${id}-name`}>Full name</label>
         <input className="qf__in" id={`${id}-name`} name="name" autoComplete="name" placeholder="Full name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={err("name") ? true : undefined} aria-describedby={described("name")} />
+        {fieldErr("name")}
 
         <label className="visually-hidden" htmlFor={`${id}-phone`}>Mobile number</label>
-        <div className={`qf__phone${otpState === "verified" ? " is-verified" : ""}`}>
+        <div className={`qf__phone${otpState === "verified" ? " is-verified" : ""}${err("phone") ? " is-invalid" : ""}`}>
           <span aria-hidden="true">+91</span>
           <input className="qf__in" id={`${id}-phone`} name="phone" type="tel" inputMode="numeric" autoComplete="tel-national" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" value={phone} onChange={(e) => onPhoneChange(e.target.value)} onBlur={() => { const pe = phone ? phoneProblem(phone) : null; if (pe) setError({ field: "phone", message: pe }); }} readOnly={otpState === "verified"} aria-invalid={err("phone") ? true : undefined} aria-describedby={described("phone")} />
           {otp && otpState === "verified" && <span className="qf__ok">Verified</span>}
@@ -224,6 +229,7 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
             </button>
           )}
         </div>
+        {fieldErr("phone")}
         {otp && (otpState === "sent" || otpState === "checking") && (
           <div className="qf__otprow">
             <label className="visually-hidden" htmlFor={`${id}-otp`}>{`OTP sent to your ${otpVia === "WhatsApp" ? "WhatsApp" : "mobile"}`}</label>
@@ -236,6 +242,7 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
             </p>
           </div>
         )}
+        {fieldErr("otp")}
 
         {choices && !programme && (
           <>
@@ -249,6 +256,7 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
                 {choices.filter((c) => c.level === "UG").map((c) => <option key={c.slug} value={c.slug}>Online {c.short}</option>)}
               </optgroup>
             </select>
+            {fieldErr("course")}
           </>
         )}
 
@@ -260,6 +268,7 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
               {current.specialisations.map((s) => <option key={s} value={s}>{s}</option>)}
               <option value={NOT_SURE}>{NOT_SURE}</option>
             </select>
+            {fieldErr("specialisation")}
           </>
         ) : null}
 
@@ -268,6 +277,7 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
           <option value="">Highest qualification</option>
           {(current ? QUALIFICATIONS[current.level] : [...QUALIFICATIONS.PG, ...QUALIFICATIONS.UG.filter((q) => !QUALIFICATIONS.PG.includes(q))]).map((q) => <option key={q} value={q}>{q}</option>)}
         </select>
+        {fieldErr("qualification")}
 
         <div className="hp" aria-hidden="true">
           <label htmlFor={`${id}-company`}>Company</label>
@@ -282,7 +292,7 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
         <button type="submit" className="pillbtn pillbtn--gold qf__submit" aria-busy={busy || undefined} disabled={busy}>
           {busy ? "Sending" : submitLabel}
         </button>
-        <p className="qf__err" id={`${id}-err`} role="alert">{error?.message}</p>
+        <p className="qf__err" id={`${id}-err`} role="alert">{formLevel}</p>
       </div>
     </form>
   );

@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
   } catch {
     return json(400, { error: "The request could not be read." });
   }
-  if (!/^[6-9]\d{9}$/.test(phone)) return json(422, { error: "Enter a 10-digit Indian mobile number.", field: "phone" });
+  if (!/^[6-9]\d{9}$/.test(phone)) return json(422, { error: "Please enter a valid 10-digit mobile number.", field: "phone" });
 
   // Each SMS costs money: cap sends per number and per connection.
   if (!rateLimit(`otp-ip:${clientIp(req)}`, 6, TEN_MIN)) return json(429, { error: "Too many codes requested. Wait 10 minutes." });
