@@ -9,7 +9,7 @@ export default function ThankYou() {
   return (
     <main id="main" className="thanks">
       <ConversionPing />
-      <Suspense fallback={<div className="container thanks__box"><h1 className="display display--s">Request received</h1></div>}>
+      <Suspense fallback={<div className="thanks__box"><div className="thanks__top"><h1 className="thanks__h">Request received</h1></div></div>}>
         <ThanksBody />
       </Suspense>
     </main>
