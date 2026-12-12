@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { amityFacts, counsellor, inr, offer, programmes, SITE_URL, UNIVERSITY, type Programme } from "@/content/programmes";
+import { amityFacts, counsellor, inr, offer, programmes, SITE_URL, specCounts, UNIVERSITY, type Programme } from "@/content/programmes";
 import Offer from "@/components/Offer";
 import QuickLeadForm from "@/components/QuickLeadForm";
 import { otpEnabled } from "@/lib/otp";
@@ -58,7 +58,7 @@ function toCard(p: Programme): ShelfCard {
     facts: [
       { label: "Duration", value: `${p.years} years, ${p.years * 2} semesters` },
       p.specialisations?.length
-        ? { label: "Specialisations", value: `${p.specialisations.length} to choose from` }
+        ? { label: "Specialisations", value: specCounts(p).extras ? `${specCounts(p).core}, plus pathways` : `${specCounts(p).core} to choose from` }
         : { label: "Recognition", value: "UGC-entitled degree" },
       { label: "Payment", value: `${p.emi.months}-month EMI or by semester` },
     ],

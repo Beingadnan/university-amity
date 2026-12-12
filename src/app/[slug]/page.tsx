@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { bySlug, eligibilityOptions, faqsFor, inr, longDate, offer, programmes, SITE_URL, UNIVERSITY, VERIFIED_ON } from "@/content/programmes";
+import { bySlug, eligibilityOptions, faqsFor, inr, longDate, offer, programmes, SITE_URL, specSummary, UNIVERSITY, VERIFIED_ON } from "@/content/programmes";
 import QuickLeadForm from "@/components/QuickLeadForm";
 import { otpEnabled } from "@/lib/otp";
 import EligibilityCheck from "@/components/EligibilityCheck";
@@ -138,7 +138,7 @@ export default async function ProgrammePage({ params }: PageProps<"/[slug]">) {
           <section className="container sec" id="specialisations" aria-labelledby="sp-h" data-reveal>
             <div className="spec-panel">
               <div className="spec-panel__head">
-                <h2 id="sp-h" className="sec__h">Choose from {p.specialisations.length} in-demand specialisations</h2>
+                <h2 id="sp-h" className="sec__h">Choose from {specSummary(p)}</h2>
                 <p className="muted">Tap one to see it in your plan, then ask a counsellor about it.</p>
               </div>
               <SpecPicker slug={p.slug} short={p.short} years={p.years} emi={inr(p.emi.instalment)} specialisations={p.specialisations} />

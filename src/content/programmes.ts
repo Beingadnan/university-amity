@@ -59,7 +59,7 @@ export const programmes: Programme[] = [
     years: 2,
     forWhom: "Graduates and working professionals moving into management.",
     hook: "Step into management, studying online",
-    summary: "A two-year online MBA with 18 specialisations, from Business Analytics to Hospital and Healthcare Management. Live and recorded classes let you keep your job while you study.",
+    summary: "A two-year online MBA with 15 specialisations plus career pathways, from Business Analytics to Hospital and Healthcare Management. Live and recorded classes let you keep your job while you study.",
     listPrice: 225000,
     oneTime: 207000,
     annual: { instalment: 106880, effective: 213750 },
@@ -416,6 +416,22 @@ export function eligibilityOptions(x: Programme): EligibilityOption[] {
 }
 
 /** Programme-specific questions for the FAQ and its structured data. Answers come from the facts above. */
+/**
+ * Splits a programme's list into true specialisations and extra options (dual specialisation and
+ * certification/career pathways), which Amity lists together under "Key Specializations".
+ */
+export function specCounts(x: Programme): { core: number; extras: number } {
+  const all = x.specialisations ?? [];
+  const extras = all.filter((s) => /pathway|dual/i.test(s)).length;
+  return { core: all.length - extras, extras };
+}
+
+/** "15 specialisations, plus dual specialisation and career pathways" or "6 specialisations". */
+export function specSummary(x: Programme): string {
+  const { core, extras } = specCounts(x);
+  return extras ? `${core} specialisations, plus dual specialisation and career pathways` : `${core} specialisations`;
+}
+
 export function faqsFor(x: Programme): { q: string; a: string }[] {
   return [
     { q: `What is the fee for the Amity Online ${x.short}?`, a: `${inr(x.oneTime)} if you pay once, or ${inr(x.listPrice)} paid per semester. No-cost EMI starts at ${inr(x.emi.instalment)} a month for ${x.emi.months} months, a total of ${inr(x.emi.effective)}. Figures checked on ${longDate(VERIFIED_ON)}.` },
