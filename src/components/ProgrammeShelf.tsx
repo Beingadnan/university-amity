@@ -113,7 +113,7 @@ export default function ProgrammeShelf({ groups, head }: { groups: ShelfGroup[];
                   ))}
                 </dl>
                 <button type="button" className="pcard__ask" onClick={() => askCounsellor(c.slug)}>
-                  Get free counselling for {c.abbr}
+                  <Icon name="phone" size={16} /> Get free counselling<span className="sr-only"> for Online {c.short}</span>
                 </button>
               </li>
             ))}

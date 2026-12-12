@@ -17,12 +17,16 @@ type Props = {
   submitLabel?: string;
   /** Ask for a one-time code before submitting (set when OTP is configured on the server). */
   otp?: boolean;
+  /** Where the code is sent, for the form's messages. */
+  otpVia?: "WhatsApp" | "SMS";
 };
 
 const ATTR_KEY = "sm_attr";
 const TRACKED = ["gclid", "gbraid", "wbraid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
 export const PREFILL_EVENT = "lead:prefill";
 export const CONVERSION_KEY = "sm_conversion";
+/** Set once a lead is saved, so the pop-up form never asks again in this visit. */
+export const LEAD_DONE_KEY = "sm_lead_done";
 
 function readTracking(): Record<string, string> {
   if (typeof window === "undefined") return {};
@@ -43,7 +47,7 @@ function readTracking(): Record<string, string> {
 }
 
 /** One-screen enquiry form: name, mobile, programme or specialisation, qualification, consent. */
-export default function QuickLeadForm({ programme, choices, heading, subheading, bullets, submitLabel = "Get free counselling", otp = false }: Props) {
+export default function QuickLeadForm({ programme, choices, heading, subheading, bullets, submitLabel = "Get free counselling", otp = false, otpVia = "SMS" }: Props) {
   const id = useId();
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
@@ -101,7 +105,7 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
   }
 
   async function verifyCode() {
-    if (!/^\d{4,8}$/.test(code.trim())) return setError({ field: "otp", message: "Enter the 6-digit code from the SMS." });
+    if (!/^\d{4,8}$/.test(code.trim())) return setError({ field: "otp", message: `Enter the 6-digit code from the ${otpVia} message.` });
     setError(null);
     setOtpState("checking");
     try {
@@ -147,7 +151,7 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
     e.preventDefault();
     if (!/^[\p{L}][\p{L} .'-]{1,59}$/u.test(name.trim())) return setError({ field: "name", message: "Enter your name in letters, as on your marksheet." });
     if (!/^[6-9]\d{9}$/.test(cleanPhone)) return setError({ field: "phone", message: "Enter a 10-digit Indian mobile number." });
-    if (otp && otpState !== "verified") return setError({ field: "otp", message: otpState === "idle" ? "Tap Get OTP to verify your mobile number." : "Enter the code from the SMS and tap Verify." });
+    if (otp && otpState !== "verified") return setError({ field: "otp", message: otpState === "idle" ? "Tap Get OTP to verify your mobile number." : `Enter the code from the ${otpVia} message and tap Verify.` });
     if (!current) return setError({ field: "course", message: "Choose a programme." });
     if (current.specialisations?.length && !spec) return setError({ field: "specialisation", message: "Choose a specialisation, or Not sure yet." });
     if (!qual) return setError({ field: "qualification", message: "Choose your highest qualification." });
@@ -169,8 +173,11 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
         return;
       }
       // Lets the thank-you page count one Google Ads conversion for this lead, and only this lead.
+      // No lead ID means the server did not save a new lead (repeat number, bot, dry run): count nothing.
       try {
-        sessionStorage.setItem(CONVERSION_KEY, data.leadId || `lead-${Date.now()}`);
+        sessionStorage.setItem(LEAD_DONE_KEY, "1");
+        if (data.leadId) sessionStorage.setItem(CONVERSION_KEY, data.leadId);
+        else sessionStorage.removeItem(CONVERSION_KEY);
       } catch {}
       router.push(`/thank-you?p=${encodeURIComponent(current.slug)}`);
     } catch {
@@ -209,13 +216,13 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
         </div>
         {otp && (otpState === "sent" || otpState === "checking") && (
           <div className="qf__otprow">
-            <label className="visually-hidden" htmlFor={`${id}-otp`}>OTP sent to your mobile</label>
+            <label className="visually-hidden" htmlFor={`${id}-otp`}>{`OTP sent to your ${otpVia === "WhatsApp" ? "WhatsApp" : "mobile"}`}</label>
             <input className="qf__in" id={`${id}-otp`} name="otp" inputMode="numeric" autoComplete="one-time-code" maxLength={8} placeholder="Enter OTP" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} aria-invalid={err("otp") ? true : undefined} aria-describedby={described("otp")} />
             <button type="button" className="pillbtn pillbtn--line qf__verify" onClick={verifyCode} disabled={otpState === "checking"} aria-busy={otpState === "checking" || undefined}>
               {otpState === "checking" ? "Checking" : "Verify"}
             </button>
             <p className="qf__resend">
-              {cooldown > 0 ? `Code sent to +91 ${cleanPhone}. Resend in ${cooldown}s.` : <>Didn&rsquo;t get it? <button type="button" className="linkbtn" onClick={sendCode}>Resend OTP</button></>}
+              {cooldown > 0 ? `Code sent on ${otpVia} to +91 ${cleanPhone}. Resend in ${cooldown}s.` : <>Didn&rsquo;t get it? <button type="button" className="linkbtn" onClick={sendCode}>Resend OTP</button></>}
             </p>
           </div>
         )}
@@ -259,7 +266,7 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
 
         <label className="qf__consent">
           <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-          <span>I agree that a Success Mentorix counsellor may call, SMS or WhatsApp me about this enquiry.</span>
+          <span>I agree that a counsellor may call, SMS or WhatsApp me about this enquiry.</span>
         </label>
 
         <button type="submit" className="pillbtn pillbtn--gold qf__submit" aria-busy={busy || undefined} disabled={busy}>

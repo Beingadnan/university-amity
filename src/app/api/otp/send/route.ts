@@ -29,5 +29,12 @@ export async function POST(req: NextRequest) {
   if (!rateLimit(`otp-phone:${phone}`, 3, TEN_MIN)) return json(429, { error: "Too many codes for this number. Wait 10 minutes." });
 
   const result = await sendOtp(phone);
-  return result.ok ? json(200, { ok: true }) : json(502, { error: result.message });
+  if (!result.ok) return json(502, { error: result.message });
+  const res = json(200, { ok: true });
+  // WhatsApp provider: the signed challenge (no code inside) goes back with the verify request only.
+  if (result.challenge) {
+    const c = result.challenge;
+    res.headers.append("Set-Cookie", `${c.name}=${c.value}; Path=/api/otp; Max-Age=${c.maxAge}; HttpOnly; SameSite=Strict${process.env.NODE_ENV === "production" ? "; Secure" : ""}`);
+  }
+  return res;
 }

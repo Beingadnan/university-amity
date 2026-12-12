@@ -328,15 +328,31 @@ export const amityFacts = {
 };
 
 /**
- * Current Amity offer, as stated on amityonline.com on 11 Dec 2026: "Get 30% Scholarship on First Semester
- * Fee. Early-Bird Scholarship Ends 13th December." Everything that shows it hides itself after endsAt.
- * When Amity extends or changes the offer, update these fields (and endsAt) here only.
+ * Current Amity offer. Confirmed by the Amity partner contact on 11 Dec 2026: "Get 30% Scholarship on First
+ * Semester Fee. Admissions Open for Jan'27 Session." No end date was given, so endsAt and endsLabel stay
+ * empty and the offer shows without a deadline. If Amity announces a real end date, fill both: every place
+ * then shows "ends <date>" and hides the offer automatically after it.
  */
 export const offer = {
   headline: "30% scholarship on your first-semester fee",
   session: "Jan '27",
-  endsAt: "2026-12-13T23:59:59+05:30",
-  endsLabel: "13 Dec",
+  /** ISO date with time zone, e.g. "2027-01-15T23:59:59+05:30". Empty = no end date announced. */
+  endsAt: "",
+  /** e.g. "15 Jan". Empty = no end date announced. */
+  endsLabel: "",
+};
+
+/**
+ * Next intake shown on every programme page. Amity's site says "Admissions Open for Upcoming Session" and
+ * publishes no last date, so lastDateToApply stays empty until Amity (partner portal) confirms one; the
+ * pages then show "Apply by <date>" and hide it automatically once that date has passed.
+ */
+export const intake = {
+  session: "January 2027",
+  /** ISO date with time zone, e.g. "2027-01-15T23:59:59+05:30". Empty = not announced. */
+  lastDateToApply: "",
+  /** Shown with lastDateToApply, e.g. "15 Jan 2027". */
+  lastDateLabel: "",
 };
 
 export const counsellor = {

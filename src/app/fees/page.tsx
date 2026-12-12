@@ -5,7 +5,7 @@ import Offer from "@/components/Offer";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import QuickLeadForm from "@/components/QuickLeadForm";
-import { otpEnabled } from "@/lib/otp";
+import { otpChannel, otpEnabled } from "@/lib/otp";
 import JsonLd from "@/components/JsonLd";
 import StickyBar from "@/components/StickyBar";
 import FeeExplorer, { type FeeRow } from "@/components/FeeExplorer";
@@ -53,7 +53,7 @@ export default function FeesPage() {
 
         <section className="container sec fees-top" aria-labelledby="fx-h">
           <Offer endsAt={offer.endsAt}>
-            <p className="offer-note"><span className="offer-note__tag">Early-bird</span> <span><b>{offer.headline}</b> when you apply by {offer.endsLabel}. Your counsellor confirms how it applies to your payment plan.</span></p>
+            <p className="offer-note"><span className="offer-note__tag">Scholarship</span> <span><b>{offer.headline}</b>{offer.endsLabel ? ` when you apply by ${offer.endsLabel}` : ` for the ${offer.session} session`}. Your counsellor confirms how it applies to your payment plan.</span></p>
           </Offer>
           <ul className="fee-facts">
             <li className="fee-fact fee-fact--gold">
@@ -123,7 +123,7 @@ export default function FeesPage() {
               <h2 id="enq-h" className="sec__h sec__h--light">Want the fee for your specialisation?</h2>
               <p>A counsellor confirms the exact amount and the next session date on a free call.</p>
             </div>
-            <QuickLeadForm otp={otpEnabled()} choices={programmes.map(({ slug, short, level, specialisations }) => ({ slug, short, level, specialisations }))} heading="Request a call back" submitLabel="Request a call back" />
+            <QuickLeadForm otp={otpEnabled()} otpVia={otpChannel()} choices={programmes.map(({ slug, short, level, specialisations }) => ({ slug, short, level, specialisations }))} heading="Request a call back" submitLabel="Request a call back" />
           </div>
         </section>
       </main>

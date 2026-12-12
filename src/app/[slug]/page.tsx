@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { bySlug, eligibilityOptions, faqsFor, inr, longDate, offer, programmes, SITE_URL, specSummary, UNIVERSITY, VERIFIED_ON } from "@/content/programmes";
+import { bySlug, eligibilityOptions, faqsFor, inr, longDate, offer, programmes, SITE_URL, specSummary, UNIVERSITY, VERIFIED_ON, intake } from "@/content/programmes";
 import QuickLeadForm from "@/components/QuickLeadForm";
-import { otpEnabled } from "@/lib/otp";
+import { otpChannel, otpEnabled } from "@/lib/otp";
 import EligibilityCheck from "@/components/EligibilityCheck";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -100,13 +100,23 @@ export default async function ProgrammePage({ params }: PageProps<"/[slug]">) {
                 <li><span className="badges__ic"><Icon name="rupee" /></span><span><b>No-cost EMI</b><small>From {inr(p.emi.instalment)} a month</small></span></li>
                 <li><span className="badges__ic"><Icon name="laptop" /></span><span><b>100% online</b><small>Study from anywhere</small></span></li>
               </ul>
-<Offer endsAt={offer.endsAt}>
-                <p className="offerpill">{offer.headline}, ends {offer.endsLabel}</p>
+<p className="intakeline">
+                <Icon name="calendar" size={16} />
+                <span>Next session: <b>{intake.session}</b>.{" "}
+                  {intake.lastDateToApply ? (
+                    <Offer endsAt={intake.lastDateToApply} fallback={<>Your counsellor confirms the last date to apply.</>}>Apply by <b>{intake.lastDateLabel}</b>.</Offer>
+                  ) : (
+                    <>Admissions open; your counsellor confirms the last date to apply.</>
+                  )}
+                </span>
+              </p>
+              <Offer endsAt={offer.endsAt}>
+                <p className="offerpill">{offer.headline}{offer.endsLabel ? `, ends ${offer.endsLabel}` : ""}</p>
               </Offer>
               <p className="okpill"><Icon name="check" size={18} /> Free admission counselling, no charges</p>
             </div>
             <div className="hero-card__form" id="enquire">
-              <QuickLeadForm otp={otpEnabled()}
+              <QuickLeadForm otp={otpEnabled()} otpVia={otpChannel()}
                 programme={formProgramme}
                 heading={`Get free counselling for Online ${p.abbr ?? p.short}`}
                 subheading="Know your exact fee, eligibility and the next session date."
@@ -149,8 +159,8 @@ export default async function ProgrammePage({ params }: PageProps<"/[slug]">) {
         {/* Fees */}
         <section className="container sec" id="fees" aria-labelledby="fee-h" data-reveal>
           <h2 id="fee-h" className="sec__h">Amity Online {p.abbr ?? p.short} fee structure and EMI options</h2>
-          <Offer endsAt={offer.endsAt}>
-            <p className="offer-note"><span className="offer-note__tag">Early-bird</span> <span><b>{offer.headline}</b> when you apply by {offer.endsLabel}. Your counsellor confirms how it applies to your payment plan.</span></p>
+          <Offer endsAt={offer.endsAt} fallback={<p className="offer-note"><span className="offer-note__tag">{intake.session}</span> <span>Admissions are open for the {intake.session} session. Your counsellor confirms the last date to apply and any current Amity scholarship.</span></p>}>
+            <p className="offer-note"><span className="offer-note__tag">Scholarship</span> <span><b>{offer.headline}</b>{offer.endsLabel ? ` when you apply by ${offer.endsLabel}` : ` for the ${intake.session} session`}. Your counsellor confirms how it applies to your payment plan.</span></p>
           </Offer>
           <div className="fees-grid">
             <div className="fee-card fee-card--gold">
@@ -252,7 +262,7 @@ export default async function ProgrammePage({ params }: PageProps<"/[slug]">) {
               <h2 id="cta-h" className="sec__h sec__h--light">Your next career move starts here</h2>
               <p>Talk to a counsellor about the online {p.short}: your exact fee, your eligibility and the next session date. Free, with no obligation.</p>
             </div>
-            <QuickLeadForm otp={otpEnabled()} programme={formProgramme} heading={`Enquire about the Online ${p.abbr ?? p.short}`} submitLabel="Request a call back" />
+            <QuickLeadForm otp={otpEnabled()} otpVia={otpChannel()} programme={formProgramme} heading={`Enquire about the Online ${p.abbr ?? p.short}`} submitLabel="Request a call back" />
           </div>
         </section>
       </main>

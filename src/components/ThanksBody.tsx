@@ -53,7 +53,7 @@ export default function ThanksBody() {
 
         <Offer endsAt={offer.endsAt}>
           <p className="thanks__offer">
-            <span>Early-bird</span> Ask your counsellor about the {offer.headline}, open until {offer.endsLabel}.
+            <span>Scholarship</span> Ask your counsellor about the {offer.headline}{offer.endsLabel ? `, open until ${offer.endsLabel}` : ` for the ${offer.session} session`}.
           </p>
         </Offer>
 

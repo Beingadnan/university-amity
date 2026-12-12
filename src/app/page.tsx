@@ -3,7 +3,7 @@ import Link from "next/link";
 import { amityFacts, counsellor, inr, offer, programmes, SITE_URL, specCounts, UNIVERSITY, type Programme } from "@/content/programmes";
 import Offer from "@/components/Offer";
 import QuickLeadForm from "@/components/QuickLeadForm";
-import { otpEnabled } from "@/lib/otp";
+import { otpChannel, otpEnabled } from "@/lib/otp";
 import ProgrammeFinder from "@/components/ProgrammeFinder";
 import ProgrammeShelf, { type ShelfCard, type ShelfGroup } from "@/components/ProgrammeShelf";
 import SiteHeader from "@/components/SiteHeader";
@@ -100,12 +100,12 @@ export default function Home() {
                 <li><span className="badges__ic"><Icon name="shield" /></span><span><b>UGC-entitled</b><small>WASC and QAA accredited</small></span></li>
               </ul>
 <Offer endsAt={offer.endsAt}>
-                <p className="offerpill">{offer.headline}, ends {offer.endsLabel}</p>
+                <p className="offerpill">{offer.headline}{offer.endsLabel ? `, ends ${offer.endsLabel}` : `. Admissions open for the ${offer.session} session.`}</p>
               </Offer>
               <p className="okpill"><Icon name="check" size={18} /> Free admission counselling, no charges</p>
             </div>
             <div className="hero-card__form" id="enquire">
-              <QuickLeadForm otp={otpEnabled()}
+              <QuickLeadForm otp={otpEnabled()} otpVia={otpChannel()}
                 choices={choices}
                 heading="Get free counselling for Amity Online"
                 subheading="Know your exact fee, eligibility and the next session date."
@@ -162,7 +162,7 @@ export default function Home() {
               <h2 id="cta-h" className="sec__h sec__h--light">Your next career move starts here</h2>
               <p>A counsellor calls within 15 minutes, {counsellor.hours}, with your fee, your eligibility and the next session date.</p>
             </div>
-            <QuickLeadForm otp={otpEnabled()} choices={choices} heading="Request a call back" submitLabel="Request a call back" />
+            <QuickLeadForm otp={otpEnabled()} otpVia={otpChannel()} choices={choices} heading="Request a call back" submitLabel="Request a call back" />
           </div>
         </section>
       </main>

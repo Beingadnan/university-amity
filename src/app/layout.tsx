@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { SITE_URL } from "@/content/programmes";
+import { programmes, SITE_URL } from "@/content/programmes";
+import { otpChannel, otpEnabled } from "@/lib/otp";
+import LeadPopup from "@/components/LeadPopup";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["400", "600", "800"], display: "swap" });
 
@@ -24,6 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en-IN" className={inter.variable}>
       <body>
         {children}
+        <LeadPopup otp={otpEnabled()} otpVia={otpChannel()} choices={programmes.map(({ slug, short, level, specialisations }) => ({ slug, short, level, specialisations }))} />
         {gadsId && /^AW-\d+$/.test(gadsId) && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${gadsId}`} strategy="afterInteractive" />

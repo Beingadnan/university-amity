@@ -8,7 +8,7 @@ export default function SiteHeader() {
     <>
       <div className="announce">
         <Offer endsAt={offer.endsAt} fallback={<p>Admissions open for the {offer.session} session. Counselling is free.</p>}>
-          <p>Get {offer.headline}.<span className="announce__more"> Admissions open for the {offer.session} session.</span> <span className="announce__tag">Ends {offer.endsLabel}</span></p>
+          <p>Get {offer.headline}.<span className="announce__more"> Admissions open for the {offer.session} session.</span> {offer.endsLabel ? <span className="announce__tag">Ends {offer.endsLabel}</span> : <span className="announce__tag">Apply now</span>}</p>
         </Offer>
       </div>
       <header className="hdr">

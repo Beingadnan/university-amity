@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import { normalisePhone, rateLimit } from "@/lib/lead";
-import { checkOtp, otpEnabled, verifiedCookie } from "@/lib/otp";
+import { CHALLENGE_COOKIE, checkOtp, otpChannel, otpEnabled, verifiedCookie } from "@/lib/otp";
 
 const TEN_MIN = 10 * 60 * 1000;
 const json = (status: number, body: Record<string, unknown>) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -21,16 +21,18 @@ export async function POST(req: NextRequest) {
     return json(400, { error: "The request could not be read." });
   }
   if (!/^[6-9]\d{9}$/.test(phone)) return json(422, { error: "Enter a 10-digit Indian mobile number.", field: "phone" });
-  if (!/^\d{4,8}$/.test(code)) return json(422, { error: "Enter the code from the SMS.", field: "otp" });
+  if (!/^\d{4,8}$/.test(code)) return json(422, { error: `Enter the code from the ${otpChannel()} message.`, field: "otp" });
 
   // Stops guessing: five tries per number every 10 minutes.
   if (!rateLimit(`otp-verify:${phone}`, 5, TEN_MIN)) return json(429, { error: "Too many wrong codes. Wait 10 minutes and request a new one." });
 
-  const result = await checkOtp(phone, code);
+  const result = await checkOtp(phone, code, req.cookies.get(CHALLENGE_COOKIE)?.value);
   if (!result.ok) return json(422, { error: result.message, field: "otp" });
 
   const c = verifiedCookie(phone);
   const res = json(200, { ok: true });
+  // A used code cannot be used again: clear the WhatsApp challenge.
+  res.headers.append("Set-Cookie", `${CHALLENGE_COOKIE}=; Path=/api/otp; Max-Age=0; HttpOnly; SameSite=Strict${process.env.NODE_ENV === "production" ? "; Secure" : ""}`);
   res.headers.append("Set-Cookie", `${c.name}=${c.value}; Path=/api/lead; Max-Age=${c.maxAge}; HttpOnly; SameSite=Strict${process.env.NODE_ENV === "production" ? "; Secure" : ""}`);
   return res;
 }
