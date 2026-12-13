@@ -600,7 +600,9 @@ html:not(.js) .shelf__tabs { display: none; }
 .foot__grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: var(--space-2xl); padding-block: var(--space-2xl); }
 .foot__brand { display: grid; align-content: start; gap: var(--space-sm); }
 .foot__brand p { max-width: 52ch; }
-.foot__name { font: 800 var(--text-lg)/1.2 var(--font-display); color: var(--color-on-night); }
+.foot__name { font: 800 var(--text-lg)/1.2 var(--font-display); color: var(--color-on-night); display: flex; align-items: center; gap: var(--space-sm); }
+.foot__logo { display: inline-grid; place-items: center; inline-size: 56px; block-size: 56px; border-radius: 12px; background: var(--color-paper); flex: none; }
+.foot__logo img { inline-size: 47px; block-size: auto; }
 .foot__lead { font-weight: 700; color: var(--color-on-night); }
 .foot__contact { display: flex; flex-wrap: wrap; gap: var(--space-md); }
 .foot__contact a { display: inline-flex; align-items: center; gap: var(--space-2xs); font-weight: 700; }

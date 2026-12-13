@@ -19,7 +19,7 @@ const lowestEmi = Math.min(...programmes.map((p) => p.emi.instalment));
 const cheapest = [...programmes].sort((a, b) => a.oneTime - b.oneTime)[0];
 
 export const metadata: Metadata = {
-  title: { absolute: `Amity Online Courses 2026: All ${programmes.length} Degrees, Fees and EMI` },
+  title: { absolute: `Amity Online Courses 2026: All ${programmes.length} Degrees, Fees and EMI | Success Mentorix` },
   description: `Every Amity University Online degree compared: MBA, MCA, BBA, BCA, B.Com, BA and more. Real fees, EMI from ${inr(lowestEmi)} a month and free counselling.`,
   alternates: { canonical: "/" },
 };

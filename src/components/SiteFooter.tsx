@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { counsellor, longDate, OFFICIAL_SITE, programmes, UNIVERSITY, VERIFIED_ON } from "@/content/programmes";
 import Icon from "./Icon";
@@ -19,7 +20,10 @@ export default function SiteFooter({ credit }: { credit?: { label: string; href:
 
         <div className="foot__grid">
           <div className="foot__brand">
-            <p className="foot__name">{counsellor.company}</p>
+            <p className="foot__name">
+              <span className="foot__logo"><Image src="/brand/successmentorix-logo.png" alt="" width={47} height={48} /></span>
+              {counsellor.company}
+            </p>
             <p className="foot__lead">Free counselling by {counsellor.company}, an independent education counselling company. We do not claim direct affiliation with {UNIVERSITY}.</p>
             <p>
               This website is run by {counsellor.company}. It is not the official {UNIVERSITY} website. Programme facts and fees were checked against amityonline.com on {longDate(VERIFIED_ON)}; fees and offers can change between sessions, and the official website and admission portal are final. {UNIVERSITY} may ask us to change or remove this content. Counselling is free; you pay programme fees to the university directly.

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { counsellor, OFFICIAL_SITE, UNIVERSITY } from "@/content/programmes";
 
 export const metadata: Metadata = {
-  title: `About ${counsellor.company}`,
+  title: "About us",
   description: `SuccessMentorix Pvt. Ltd. is an independent education counselling and lead generation company. This website is not the official ${UNIVERSITY} website.`,
 };
 

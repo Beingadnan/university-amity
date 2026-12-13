@@ -11,7 +11,7 @@ import StickyBar from "@/components/StickyBar";
 import FeeExplorer, { type FeeRow } from "@/components/FeeExplorer";
 
 export const metadata: Metadata = {
-  title: { absolute: "Amity Online Fees 2026: Every Programme, Every Payment Plan" },
+  title: { absolute: "Amity Online Fees 2026: Every Programme, Every Payment Plan | Success Mentorix" },
   description: "One table with the Amity University Online fee for every programme: one-time payment, yearly, per semester and no-cost EMI. Checked against amityonline.com.",
   alternates: { canonical: "/fees" },
 };

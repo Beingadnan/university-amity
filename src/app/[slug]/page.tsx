@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
   if (!p) return {};
   const label = p.abbr ?? p.short;
   const long = `Amity Online ${label} Fees 2026, EMI and Eligibility`;
-  const title = long.length > 60 ? `Amity Online ${label} Fees 2026 and EMI` : long;
+  const title = `${long} | Success Mentorix`;
   const description = `Amity Online ${p.short}: ${p.years} years, ${inr(p.oneTime)} paid once or no-cost EMI from ${inr(p.emi.instalment)} a month. ${p.eligibility} Free admission counselling.`;
   return {
     title: { absolute: title },

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { counsellor, UNIVERSITY } from "@/content/programmes";
 
 export const metadata: Metadata = {
-  title: `Contact ${counsellor.company}`,
+  title: "Contact us",
   description: `Contact details for ${counsellor.company}, the independent admission counselling service that runs this website.`,
 };
 
