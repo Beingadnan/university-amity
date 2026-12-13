@@ -7,17 +7,21 @@ import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
  *                    optional WHATSAPP_OTP_LANG, default "en", and WHATSAPP_GRAPH_VERSION, default "v23.0").
  *                    The server keeps no state: a signed, httpOnly challenge cookie holds the phone, the
  *                    expiry and an HMAC of the code, never the code itself.
+ * OTP_PROVIDER=msg91-whatsapp: same WhatsApp authentication template and challenge cookie, sent through
+ *                    MSG91's WhatsApp API (MSG91_AUTHKEY, MSG91_WA_NUMBER = the integrated sender number,
+ *                    MSG91_WA_TEMPLATE, MSG91_WA_NAMESPACE, optional MSG91_WA_LANG, default "en").
  * OTP_PROVIDER=msg91: MSG91 SendOTP v5 generates, sends and checks the code (MSG91_AUTHKEY, MSG91_OTP_TEMPLATE_ID).
  * OTP_PROVIDER=dev:   local testing only; the code is printed in the server log. Refused in production.
  * Unset:              OTP is off and the forms submit without it.
  * After a correct code, the browser gets a signed, httpOnly cookie that /api/lead checks.
  */
 
-export type OtpProvider = "whatsapp" | "msg91" | "dev" | "";
+export type OtpProvider = "whatsapp" | "msg91-whatsapp" | "msg91" | "dev" | "";
 
 export function otpProvider(): OtpProvider {
   const p = (process.env.OTP_PROVIDER || "").toLowerCase();
   if (p === "whatsapp") return "whatsapp";
+  if (p === "msg91-whatsapp") return "msg91-whatsapp";
   if (p === "msg91") return "msg91";
   if (p === "dev" && process.env.NODE_ENV !== "production") return "dev";
   return "";
@@ -26,7 +30,8 @@ export function otpProvider(): OtpProvider {
 export const otpEnabled = () => otpProvider() !== "";
 
 /** Where the student should look for the code; shown in the form's messages. */
-export const otpChannel = (): "WhatsApp" | "SMS" => (otpProvider() === "whatsapp" ? "WhatsApp" : "SMS");
+const viaWhatsApp = () => otpProvider() === "whatsapp" || otpProvider() === "msg91-whatsapp";
+export const otpChannel = (): "WhatsApp" | "SMS" => (viaWhatsApp() ? "WhatsApp" : "SMS");
 
 const COOKIE = "sm_otp";
 const VERIFIED_FOR_MS = 30 * 60 * 1000;
@@ -127,14 +132,59 @@ const devCodes = new Map<string, { code: string; exp: number }>();
 
 /* ---------- send and check ---------- */
 
+async function sendMsg91WhatsApp(phone: string, code: string): Promise<boolean> {
+  const authkey = process.env.MSG91_AUTHKEY;
+  const number = process.env.MSG91_WA_NUMBER;
+  const template = process.env.MSG91_WA_TEMPLATE;
+  const namespace = process.env.MSG91_WA_NAMESPACE;
+  if (!authkey || !number || !template || !namespace) return false;
+  const body = {
+    integrated_number: number,
+    content_type: "template",
+    payload: {
+      messaging_product: "whatsapp",
+      type: "template",
+      template: {
+        name: template,
+        language: { code: process.env.MSG91_WA_LANG || "en", policy: "deterministic" },
+        namespace,
+        to_and_components: [
+          {
+            to: [`91${phone}`],
+            components: {
+              body_1: { type: "text", value: code },
+              button_1: { subtype: "url", type: "text", value: code },
+            },
+          },
+        ],
+      },
+    },
+  };
+  try {
+    const res = await fetch("https://api.msg91.com/api/v5/whatsapp/whatsapp-outbound-message/bulk/", {
+      method: "POST",
+      headers: { authkey, "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(10000),
+    });
+    const data = (await res.json().catch(() => ({}))) as { status?: string; type?: string; message?: string; hasError?: boolean };
+    if (res.ok && data.hasError !== true && data.type !== "error" && data.status !== "fail") return true;
+    console.error("[otp] msg91 whatsapp send failed", res.status, data.message);
+  } catch (e) {
+    console.error("[otp] msg91 whatsapp send error", e instanceof Error ? e.message : e);
+  }
+  return false;
+}
+
 type Result = { ok: true } | { ok: false; message: string };
 type SendResult = { ok: true; challenge?: Cookie } | { ok: false; message: string };
 
 export async function sendOtp(phone: string): Promise<SendResult> {
   const provider = otpProvider();
-  if (provider === "whatsapp") {
+  if (provider === "whatsapp" || provider === "msg91-whatsapp") {
     const code = String(randomInt(100000, 1000000));
-    if (await sendWhatsApp(phone, code)) return { ok: true, challenge: challengeFor(phone, code) };
+    const sent = provider === "whatsapp" ? await sendWhatsApp(phone, code) : await sendMsg91WhatsApp(phone, code);
+    if (sent) return { ok: true, challenge: challengeFor(phone, code) };
     return { ok: false, message: "We could not send the code on WhatsApp. Check the number is on WhatsApp, or try again in a minute." };
   }
   if (provider === "dev") {
@@ -167,7 +217,7 @@ export async function sendOtp(phone: string): Promise<SendResult> {
 
 export async function checkOtp(phone: string, code: string, challenge?: string): Promise<Result> {
   const provider = otpProvider();
-  if (provider === "whatsapp") {
+  if (provider === "whatsapp" || provider === "msg91-whatsapp") {
     const r = challengeMatches(challenge, phone, code);
     if (r === "ok") return { ok: true };
     return { ok: false, message: r === "expired" ? "That code has expired. Send a new one." : "That code is not right. Check WhatsApp and try again." };

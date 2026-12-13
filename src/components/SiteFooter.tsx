@@ -59,6 +59,8 @@ export default function SiteFooter({ credit }: { credit?: { label: string; href:
         <div className="foot__bar">
           <p>&copy; {VERIFIED_ON.slice(0, 4)} {counsellor.company}</p>
           <ul>
+            <li><Link href="/about">About us</Link></li>
+            <li><Link href="/contact">Contact</Link></li>
             <li><Link href="/privacy">Privacy policy</Link></li>
             <li>Fees checked {longDate(VERIFIED_ON)}</li>
           </ul>

@@ -668,3 +668,12 @@ html:not(.js) .shelf__tabs { display: none; }
 .leadpop .qf__top { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .leadpop .qf { border: 0; box-shadow: none; background: transparent; }
 .leadpop .qf__body { padding-inline: 0; }
+
+/* About / contact */
+.legal ul { margin-top: var(--space-sm); padding-left: 1.2em; color: var(--color-ink-2); }
+.legal ul li + li { margin-top: var(--space-2xs); }
+.legal__dl { margin-top: var(--space-lg); border-top: 1px solid var(--color-rule); }
+.legal__dl > div { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: var(--space-sm); padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); }
+.legal__dl dt { font-weight: 700; color: var(--color-ink); }
+.legal__dl dd { margin: 0; color: var(--color-ink-2); overflow-wrap: anywhere; }
+@media (max-width: 40rem) { .legal__dl > div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; } }

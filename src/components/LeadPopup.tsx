@@ -13,7 +13,7 @@ const FIRST_DELAY_MS = 20_000;
 const REPEAT_DELAY_MS = 40_000;
 const MAX_SHOWS = Infinity;
 const SHOWN_KEY = "sm_popup_shown";
-const SKIP_PATHS = ["/thank-you", "/privacy"];
+const SKIP_PATHS = ["/thank-you", "/privacy", "/about", "/contact"];
 
 function read(key: string): string | null {
   try {

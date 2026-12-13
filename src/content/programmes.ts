@@ -362,6 +362,18 @@ export const counsellor = {
   phone: "",
   whatsapp: "",
   hours: "10am to 7pm, Monday to Saturday",
+  /** Fill before launch (exactly as on the GST certificate / incorporation papers). Rows stay hidden while empty. */
+  legalName: "",
+  gstin: "",
+  email: "",
+  founded: "2022",
+  /** From successmentorix.com/contact, checked 13 Dec 2026. */
+  offices: [
+    { city: "Noida", address: "A-84, Office No. S6, 2nd Floor, Sector 4, Noida, Uttar Pradesh" },
+    { city: "Kanpur", address: "Building No. 12/279, Ground Floor, Gandhi Nagar, Shukla Ganj, Kanpur, Uttar Pradesh" },
+  ],
+  /** Universities listed on successmentorix.com/about. */
+  partnerUniversities: ["Amity University Online", "Manipal University Jaipur", "Sikkim Manipal University", "Uttaranchal University"],
 };
 
 export function inr(n: number): string {
@@ -372,7 +384,7 @@ export function longDate(iso: string): string {
   return new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
 }
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://amity.successmentorix.com").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://online.successmentorix.com").replace(/\/$/, "");
 
 export type EligibilityOption = { label: string; qualification: string; verdict: string; tone: "yes" | "maybe" | "no" };
 
