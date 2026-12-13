@@ -363,14 +363,15 @@ export const counsellor = {
   whatsapp: "",
   hours: "10am to 7pm, Monday to Saturday",
   /** Fill before launch (exactly as on the GST certificate / incorporation papers). Rows stay hidden while empty. */
-  legalName: "",
-  gstin: "",
+  legalName: "SUCCESSMENTORIX PRIVATE LIMITED",
+  gstin: "09ABSCS8672C1ZO",
   email: "",
   founded: "2022",
-  /** From successmentorix.com/contact, checked 13 Dec 2026. */
+  /** Registered office exactly as on the GST certificate (REG-06, GSTIN above). Keep identical everywhere: Google Ads billing, advertiser verification, website. */
   offices: [
-    { city: "Noida", address: "A-84, Office No. S6, 2nd Floor, Sector 4, Noida, Uttar Pradesh" },
-    { city: "Kanpur", address: "Building No. 12/279, Ground Floor, Gandhi Nagar, Shukla Ganj, Kanpur, Uttar Pradesh" },
+    { city: "Unnao", label: "Registered office", address: "12/279, Gandhi Nagar Shuklaganj, Netuwa, Gangaghat, Unnao, Uttar Pradesh 209861" },
+    /** From successmentorix.com/contact, checked 13 Dec 2026. Not on the GST record (no additional places of business). */
+    { city: "Noida", label: "Noida office", address: "A-84, Office No. S6, 2nd Floor, Sector 4, Noida, Uttar Pradesh" },
   ],
   /** Universities listed on successmentorix.com/about. */
   partnerUniversities: ["Amity University Online", "Manipal University Jaipur", "Sikkim Manipal University", "Uttaranchal University"],

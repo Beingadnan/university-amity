@@ -19,7 +19,7 @@ export default function Contact() {
     ...(wa ? [{ label: "WhatsApp", value: <a href={wa} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a> }] : []),
     ...(counsellor.email ? [{ label: "Email", value: <a href={`mailto:${counsellor.email}`}>{counsellor.email}</a> }] : []),
     { label: "Hours", value: counsellor.hours },
-    ...counsellor.offices.map((o) => ({ label: `${o.city} office`, value: o.address })),
+    ...counsellor.offices.map((o) => ({ label: o.label, value: o.address })),
     { label: "Website", value: <a href={counsellor.site} target="_blank" rel="noopener noreferrer">{counsellor.site.replace(/^https?:\/\//, "")}</a> },
   ];
   return (

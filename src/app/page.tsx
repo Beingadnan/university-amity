@@ -30,7 +30,7 @@ const homeFaqs = [
   { q: "Can I pay Amity Online fees in EMI?", a: `Yes. Every programme on this site has a 24-month no-cost EMI at 0% interest, from ${inr(lowestEmi)} a month.` },
   { q: "Can I study while working?", a: "The programmes are taught online, so many students study alongside a job. Your counsellor can tell you how classes are scheduled for your programme." },
   { q: "Does Amity Online help with placements?", a: `Amity offers placement assistance: career coaches, an AI resume builder, mock interviews and job matching with ${amityFacts.hiringPartners}+ hiring partners. It is assistance, not a guaranteed job.` },
-  { q: "Are you Amity University?", a: `No. ${counsellor.company} is an admission counselling partner of ${UNIVERSITY}. Counselling is free, you apply on Amity's official portal, and you pay fees to Amity directly.` },
+  { q: "Are you Amity University?", a: `No. This website is independently operated by SuccessMentorix Pvt. Ltd., an independent education counselling company, and is not the official ${UNIVERSITY} website. We do not claim direct affiliation with Amity University. Counselling is free, you complete admission through the university's authorized admission channels, and you pay fees to the university directly.` },
 ];
 
 const tone: Record<Programme["family"], ShelfCard["tone"]> = {
