@@ -1,5 +1,4 @@
 import { amityFacts } from "@/content/programmes";
-import Image from "next/image";
 import CountUp from "./CountUp";
 import Icon from "./Icon";
 
@@ -30,11 +29,11 @@ export default function WhyAmity({ degree }: { degree?: string } = {}) {
 
           <li className="tile">
             <div className="art art--cert">
-              <Image src="/brand/amity-university-online.svg" alt="Amity University Online" width={122} height={40} unoptimized className="cert__amity" />
+              <span className="cert__uni">Amity University Online</span>
               <span className="cert__deg" aria-hidden="true">{degree ?? "Online degree programmes"}</span>
               <span className="cert__line" aria-hidden="true" />
               <span className="cert__by">Entitled by</span>
-              <Image src="/brand/ugc-logo.png" alt="University Grants Commission" width={364} height={80} unoptimized className="cert__ugc" />
+              <span className="cert__ugctext">University Grants Commission (UGC)</span>
             </div>
             <h3 className="tile__h">A UGC-entitled degree</h3>
             <p>Amity states its online degrees are equivalent to its on-campus degrees.</p>

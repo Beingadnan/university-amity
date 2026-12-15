@@ -679,3 +679,19 @@ html:not(.js) .shelf__tabs { display: none; }
 .legal__dl dt { font-weight: 700; color: var(--color-ink); }
 .legal__dl dd { margin: 0; color: var(--color-ink-2); overflow-wrap: anywhere; }
 @media (max-width: 40rem) { .legal__dl > div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; } }
+
+/* Success Mentorix header brand */
+.hdr__brand--sm { display: inline-flex; align-items: center; gap: var(--space-xs); text-decoration: none; color: var(--color-ink); }
+.hdr__smlogo { inline-size: 44px; block-size: auto; }
+.hdr__smtext { display: grid; line-height: 1.15; }
+.hdr__smtext strong { font: 800 var(--text-lg)/1.1 var(--font-display); color: var(--color-ink); }
+.hdr__smtext small { font-size: 0.75rem; color: var(--color-muted); }
+@media (max-width: 30rem) { .hdr__smtext small { display: none; } }
+
+/* Success Mentorix brand in pop-up and thank-you page */
+.leadpop__brand, .thanks__brand { display: inline-flex; align-items: center; gap: var(--space-xs); color: var(--color-ink); font: 800 var(--text-lg)/1.1 var(--font-display); }
+.leadpop__smlogo, .thanks__smlogo { inline-size: 40px; block-size: auto; }
+
+/* Text instead of university / UGC logos on the certificate illustration */
+.cert__uni { font: 800 var(--text-base)/1.2 var(--font-display); color: var(--color-ink); }
+.cert__ugctext { font-weight: 700; font-size: 0.8rem; color: var(--color-ink-2); text-align: center; }

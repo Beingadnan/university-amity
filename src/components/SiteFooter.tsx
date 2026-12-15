@@ -12,7 +12,7 @@ export default function SiteFooter({ credit }: { credit?: { label: string; href:
     <footer className="foot">
       <div className="container">
         <div className="foot__cta">
-          <p className="foot__big">Your Amity Online degree starts with one free call.</p>
+          <p className="foot__big">Your online degree starts with one free call.</p>
           <a className="pillbtn pillbtn--gold pillbtn--lg" href="#enquire">
             Get free counselling <Icon name="arrow" size={18} />
           </a>
@@ -66,6 +66,7 @@ export default function SiteFooter({ credit }: { credit?: { label: string; href:
             <li><Link href="/about">About us</Link></li>
             <li><Link href="/contact">Contact</Link></li>
             <li><Link href="/privacy">Privacy policy</Link></li>
+            <li><Link href="/terms">Terms of use</Link></li>
             <li>Fees checked {longDate(VERIFIED_ON)}</li>
           </ul>
         </div>

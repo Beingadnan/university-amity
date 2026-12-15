@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { inr, programmes } from "@/content/programmes";
 
-export const alt = "Amity University Online: every degree with real fees and EMI, and free admission counselling";
+export const alt = "Success Mentorix: independent admission counselling for online degrees, with fees and EMI upfront";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -11,10 +11,10 @@ export default function OgImage() {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, background: "#1A325D", color: "#FFFFFF", fontFamily: "sans-serif" }}>
-        <div style={{ display: "flex", fontSize: 30, color: "#C9D3E6" }}>Amity University Online admissions</div>
+        <div style={{ display: "flex", fontSize: 30, color: "#C9D3E6" }}>Success Mentorix · Independent admission counselling</div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div style={{ display: "flex", fontSize: 76, fontWeight: 800, lineHeight: 1.05 }}>
-            Find your&nbsp;<span style={{ background: "#FFC823", color: "#1A325D", padding: "0 14px", borderRadius: 10 }}>Amity Online</span>
+            Find your&nbsp;<span style={{ background: "#FFC823", color: "#1A325D", padding: "0 14px", borderRadius: 10 }}>online</span>
           </div>
           <div style={{ display: "flex", fontSize: 76, fontWeight: 800, lineHeight: 1.05 }}>degree, with fees upfront</div>
         </div>

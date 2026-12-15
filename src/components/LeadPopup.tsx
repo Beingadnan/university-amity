@@ -13,7 +13,7 @@ const FIRST_DELAY_MS = 20_000;
 const REPEAT_DELAY_MS = 40_000;
 const MAX_SHOWS = Infinity;
 const SHOWN_KEY = "sm_popup_shown";
-const SKIP_PATHS = ["/thank-you", "/privacy", "/about", "/contact"];
+const SKIP_PATHS = ["/thank-you", "/privacy", "/about", "/contact", "/terms"];
 
 function read(key: string): string | null {
   try {
@@ -84,7 +84,7 @@ export default function LeadPopup({ choices, otp, otpVia }: Props) {
         <button type="button" className="leadpop__x" aria-label="Close" onClick={() => ref.current?.close()}>
           <span aria-hidden="true">×</span>
         </button>
-        <Image className="leadpop__logo" src="/brand/amity-university-online.svg" alt="Amity University Online" width={150} height={50} unoptimized />
+        <span className="leadpop__brand"><Image className="leadpop__smlogo" src="/brand/successmentorix-logo.png" alt="" width={40} height={41} /><b>Success Mentorix</b></span>
         <h2 id="leadpop-h" className="leadpop__h">Speak to an admission counsellor</h2>
         <ul className="leadpop__ticks">
           <li>No-cost EMI</li>

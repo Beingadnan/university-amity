@@ -11,8 +11,8 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["40
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Amity Online admission counselling | Success Mentorix", template: "%s | Success Mentorix" },
-  description: "Fees, eligibility and free admission counselling for every Amity University Online programme.",
-  openGraph: { siteName: "Amity Online admissions by Success Mentorix", locale: "en_IN", type: "website" },
+  description: "Independent admission counselling by Success Mentorix: fees, eligibility and EMI for Amity University Online programmes. Not the official university website.",
+  openGraph: { siteName: "Success Mentorix", locale: "en_IN", type: "website" },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false },
 };

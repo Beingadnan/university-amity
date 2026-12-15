@@ -13,8 +13,9 @@ export default function SiteHeader() {
       </div>
       <header className="hdr">
         <div className="container hdr__row">
-          <Link className="hdr__brand" href="/" aria-label="Amity University Online admissions, home">
-            <Image src="/brand/amity-university-online.svg" alt="Amity University Online" width={146} height={48} priority unoptimized className="hdr__logo" />
+          <Link className="hdr__brand hdr__brand--sm" href="/" aria-label="Success Mentorix, admission counselling, home">
+            <Image src="/brand/successmentorix-logo.png" alt="" width={44} height={45} priority className="hdr__smlogo" />
+            <span className="hdr__smtext"><strong>Success Mentorix</strong><small>Independent admission counselling</small></span>
           </Link>
           <nav className="hdr__nav" aria-label="Main">
             <Link href="/#programmes">Programmes</Link>

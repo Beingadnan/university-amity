@@ -15,7 +15,7 @@ export default function ThanksBody() {
   return (
     <div className="thanks__box">
       <div className="thanks__top">
-        <Image src="/brand/amity-university-online.svg" alt="Amity University Online" width={122} height={40} unoptimized className="thanks__logo" />
+        <span className="thanks__brand"><Image src="/brand/successmentorix-logo.png" alt="" width={40} height={41} className="thanks__smlogo" /><b>Success Mentorix</b></span>
         <span className="thanks__tick" aria-hidden="true"><Icon name="check" size={28} /></span>
         <h1 className="thanks__h">Request received</h1>
         <p className="thanks__sub">
@@ -46,8 +46,8 @@ export default function ThanksBody() {
             <span>We confirm your fee, payment plan and documents{p ? ` for the ${p.short}` : ""}.</span>
           </li>
           <li>
-            <b>Apply on Amity&rsquo;s official portal</b>
-            <span>You pay your fee to Amity directly. Counselling stays free.</span>
+            <b>Apply through the university&rsquo;s official admission channel</b>
+            <span>You pay your fee to the university directly. Counselling stays free.</span>
           </li>
         </ol>
 
