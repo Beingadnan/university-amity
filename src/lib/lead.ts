@@ -23,11 +23,23 @@ export type Lead = {
   name: string;
   phone: string;
   tracking: Partial<Record<(typeof TRACKING_KEYS)[number], string>>;
-  /** "site" for successmentorix.com forms; absent for the Amity pages. */
-  source?: "site";
+  /** "site" for successmentorix.com forms, "partner" for the partner programme form; absent for the Amity pages. */
+  source?: "site" | "partner";
   /** Filled for site leads: university name, programme short name and level. */
   site?: { university: string; courseName: string; level: string; page: string };
+  /** Filled for partner enquiries. */
+  partner?: { organisation: string; city: string; type: string; email: string; page: string };
 };
+
+export const PARTNER_TYPES = ["Education consultant", "Coaching institute", "Training centre", "Career counsellor", "Other"] as const;
+const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
+
+/** True when the visit came from a Google Ads click; every other lead reached us free. */
+export function isPaidClick(tracking: Lead["tracking"]): boolean {
+  if (tracking.gclid || tracking.gbraid || tracking.wbraid) return true;
+  const medium = (tracking.utm_medium || "").toLowerCase();
+  return ["cpc", "ppc", "paid", "paidsearch", "paid_search"].includes(medium);
+}
 
 export type ValidationResult = { ok: true; lead: Lead; spam: boolean } | { ok: false; field: string; message: string };
 
@@ -44,6 +56,7 @@ export function validateLead(body: unknown): ValidationResult {
   const spam = str(b.company, 200).length > 0;
 
   if (b.source === "site") return validateSiteLead(b, spam);
+  if (b.source === "partner") return validatePartnerLead(b, spam);
 
   const programme = bySlug[str(b.course, 80)];
   if (!programme) return { ok: false, field: "course", message: "Choose a programme." };
@@ -125,6 +138,37 @@ function validateSiteLead(b: Record<string, unknown>, spam: boolean): Validation
         page,
       },
     },
+  };
+}
+
+/** Partner programme form: name, mobile, organisation, city, what they do, optional email, consent. */
+function validatePartnerLead(b: Record<string, unknown>, spam: boolean): ValidationResult {
+  const name = str(b.name, 60).replace(/\s+/g, " ");
+  if (!NAME_RE.test(name)) return { ok: false, field: "name", message: "Enter your name in letters." };
+
+  const phone = normalisePhone(str(b.phone, 20));
+  const phoneErr = phoneProblem(phone);
+  if (phoneErr) return { ok: false, field: "phone", message: phoneErr };
+
+  const organisation = str(b.organisation, 80).replace(/\s+/g, " ");
+  if (organisation.length < 2) return { ok: false, field: "organisation", message: "Enter your organisation's name." };
+
+  const city = str(b.city, 60).replace(/\s+/g, " ");
+  if (city.length < 2) return { ok: false, field: "city", message: "Enter your city." };
+
+  const type = str(b.type, 40);
+  if (!(PARTNER_TYPES as readonly string[]).includes(type)) return { ok: false, field: "type", message: "Choose what you do." };
+
+  const email = str(b.email, 254).toLowerCase();
+  if (email && !EMAIL_RE.test(email)) return { ok: false, field: "email", message: "Enter a valid email, or leave it empty." };
+
+  if (b.consent !== true) return { ok: false, field: "consent", message: "Tick the box so we may call you." };
+
+  const page = str(b.page, 120).startsWith("/") ? str(b.page, 120) : "";
+  return {
+    ok: true,
+    spam,
+    lead: { course: "", specialisation: "", qualification: "", start: "", name, phone, tracking: {}, source: "partner", partner: { organisation, city, type, email, page } },
   };
 }
 

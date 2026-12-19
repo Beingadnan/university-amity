@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import { bySlug } from "@/content/programmes";
-import { rateLimit, validateLead } from "@/lib/lead";
+import { isPaidClick, rateLimit, validateLead } from "@/lib/lead";
 import { isVerified, OTP_COOKIE, otpEnabled } from "@/lib/otp";
 
 const MAX_BODY_BYTES = 4096;
@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
   if (result.spam) return json(200, { ok: true });
 
   const { lead } = result;
-  if (lead.source !== "site" && otpEnabled() && !isVerified(req.cookies.get(OTP_COOKIE)?.value, lead.phone)) {
+  if (!lead.source && otpEnabled() && !isVerified(req.cookies.get(OTP_COOKIE)?.value, lead.phone)) {
     return json(403, { error: "Verify your mobile number with the OTP first.", field: "otp" });
   }
   if (!rateLimit(`phone:${lead.phone}`, 3, ONE_DAY)) {
@@ -65,22 +65,38 @@ export async function POST(req: NextRequest) {
     return json(503, { error: "We could not save your request just now. Please try again in a minute." });
   }
 
-  const leadId = `WEB-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
-  const programme = lead.source === "site" ? null : bySlug[lead.course];
-  const { site, ...base } = lead;
-  const payload = {
-    secret,
-    lead: {
-      ...base,
-      university: site ? site.university : "Amity",
-      level: site ? site.level : programme!.level,
-      courseName: site ? site.courseName : programme!.short,
-      ...(site ? { source: "successmentorix.com", page: site.page } : {}),
-      receivedAt: new Date().toISOString(),
-      leadId,
-      otpVerified: otpEnabled(),
-    },
-  };
+  const stamp = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+  let payload: { secret: string; lead: Record<string, unknown> };
+  if (lead.source === "partner") {
+    // A partner enquiry is not a student lead: the sheet files it on its own tab.
+    const p = lead.partner!;
+    payload = {
+      secret,
+      lead: { kind: "partner", channel: "website", name: lead.name, phone: lead.phone, organisation: p.organisation, city: p.city, partnerType: p.type, email: p.email, page: p.page, source: "successmentorix.com", receivedAt: new Date().toISOString(), leadId: `PTR-${stamp}` },
+    };
+  } else {
+    const programme = lead.source === "site" ? null : bySlug[lead.course];
+    const { site, partner: _partner, ...base } = lead;
+    void _partner;
+    payload = {
+      secret,
+      lead: {
+        ...base,
+        kind: "student",
+        // "google_ads" only for a visit from a Google Ads click; anything else came free and is kept
+        // apart from the ad leads in the sheet.
+        channel: isPaidClick(lead.tracking) ? "google_ads" : "website",
+        university: site ? site.university : "Amity",
+        level: site ? site.level : programme!.level,
+        courseName: site ? site.courseName : programme!.short,
+        ...(site ? { source: "successmentorix.com", page: site.page } : {}),
+        receivedAt: new Date().toISOString(),
+        leadId: `WEB-${stamp}`,
+        otpVerified: otpEnabled(),
+      },
+    };
+  }
+  const leadId = String(payload.lead.leadId);
 
   try {
     const res = await fetch(webhook, {

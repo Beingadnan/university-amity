@@ -14,6 +14,7 @@ import Icon from "@/components/Icon";
 import SpecPicker from "@/components/SpecPicker";
 import WhyAmity from "@/components/WhyAmity";
 import Offer from "@/components/Offer";
+import CompareOthers, { degreeOf } from "@/components/CompareOthers";
 
 export function generateStaticParams() {
   return programmes.map((p) => ({ slug: p.slug }));
@@ -205,8 +206,11 @@ export default async function ProgrammePage({ params }: PageProps<"/amity/[slug]
           </div>
         </section>
 
-        {/* Why */}
-        <WhyAmity degree={p.name} />
+        {/* Independent comparison */}
+        {degreeOf(p.slug) && <CompareOthers degree={degreeOf(p.slug)!} />}
+
+        {/* What Amity says */}
+        <WhyAmity />
 
         {/* Admission process */}
         <section className="container sec" aria-labelledby="ad-h" data-reveal>

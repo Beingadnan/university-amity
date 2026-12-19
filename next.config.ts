@@ -34,6 +34,10 @@ const nextConfig: NextConfig = {
       { source: "/top-universities-colleges", destination: "/top-universities", permanent: true },
       { source: "/top-universities-colleges/:course", destination: "/top-universities/:course", permanent: true },
       { source: "/map-page", destination: "/sitemap", permanent: true },
+      { source: "/pro-insight", destination: "/college-predictor", permanent: true },
+      { source: "/clikpick", destination: "/compare", permanent: true },
+      { source: "/blog", destination: "/blogs", permanent: true },
+      { source: "/blog/:slug", destination: "/blogs/:slug", permanent: true },
       // Numbered URLs from the first version of successmentorix.com (SEO audit item C2).
       { source: "/courses/1", destination: "/courses/mba-amity-university", permanent: true },
       { source: "/courses/2", destination: "/courses/online-mba-manipal-university-jaipur", permanent: true },

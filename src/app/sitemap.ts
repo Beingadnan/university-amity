@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { cities, compares, courses, programmes, SITE, universities } from "@/content/site";
+import { posts } from "@/content/site/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(SITE.feesCheckedOn);
@@ -23,6 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...programmes.map((x) => u(`/courses/${x.slug}`, 0.8)),
     ...compares.map((x) => u(`/compare/${x.slug}`, 0.7)),
     ...cities.map((x) => u(`/online-degrees/${x.slug}`, 0.6)),
+    u("/blogs", 0.6),
+    ...posts.map((x) => u(`/blogs/${x.slug}`, 0.6, "monthly")),
     u("/career-counselling", 0.6, "monthly"),
     u("/about", 0.4, "monthly"),
     u("/contact", 0.4, "monthly"),

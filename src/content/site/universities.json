@@ -656,5 +656,917 @@
   ],
   "title": "Uttaranchal University Online Fees 2027: Courses & Admission",
   "desc": "Uttaranchal University Online fees 2027: MBA, BCA, MCA, BBA & BA from ₹10,200/sem. NAAC A+, UGC-DEB entitled. Fee structure & admission process."
+ },
+ {
+  "slug": "galgotias-university",
+  "key": "galgotias",
+  "name": "Galgotias University Online",
+  "about": "Galgotias University Online offers UGC-entitled online degrees. Fees on this page are as published on the university's own online admissions website (galgotiasonline.edu.in), checked 19 Dec 2026.",
+  "location": "Greater Noida, Uttar Pradesh",
+  "feesFrom": "₹24,000/yr",
+  "mode": "100% Online",
+  "chips": [
+   "NAAC A+",
+   "UGC-DEB Entitled"
+  ],
+  "accreditations": [
+   "NAAC A+",
+   "UGC DEB"
+  ],
+  "why": [],
+  "feeTables": [
+   {
+    "title": "Undergraduate (UG)",
+    "rows": [
+     {
+      "name": "Online BBA",
+      "programme": "online-bba-galgotias-university",
+      "total": 77200,
+      "oneTime": null,
+      "semester": null,
+      "annual": 25000
+     },
+     {
+      "name": "Online BCA",
+      "programme": "online-bca-galgotias-university",
+      "total": 83200,
+      "oneTime": null,
+      "semester": null,
+      "annual": 27000
+     }
+    ]
+   },
+   {
+    "title": "Postgraduate (PG)",
+    "rows": [
+     {
+      "name": "Online MBA",
+      "programme": "online-mba-galgotias-university",
+      "total": 80200,
+      "oneTime": null,
+      "semester": null,
+      "annual": 39000
+     },
+     {
+      "name": "Online MCA",
+      "programme": "online-mca-galgotias-university",
+      "total": 84200,
+      "oneTime": null,
+      "semester": null,
+      "annual": 41000
+     },
+     {
+      "name": "Online M.Com",
+      "programme": "online-mcom-galgotias-university",
+      "total": 50200,
+      "oneTime": null,
+      "semester": null,
+      "annual": 24000
+     }
+    ]
+   }
+  ],
+  "feeNote": "Totals include the one-time ₹1,200 registration fee and ₹1,000 alumni fee; tuition is paid yearly. The university's site also shows a 15% limited-period offer.",
+  "admission": [
+   {
+    "title": "Apply online",
+    "text": "Fill the application form on galgotiasonline.edu.in."
+   },
+   {
+    "title": "Upload documents",
+    "text": "Marksheets and a government ID, as the university asks."
+   },
+   {
+    "title": "Pay the fee",
+    "text": "Pay the university directly through its own portal."
+   },
+   {
+    "title": "Start classes",
+    "text": "Get your login for the learning platform."
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is Galgotias University Online UGC-DEB entitled?",
+    "a": "Galgotias University Online states that its online programmes are UGC-entitled. Check the current list on deb.ugc.ac.in before you pay."
+   },
+   {
+    "q": "Who do I pay?",
+    "a": "Galgotias University Online, directly, through its official admission portal. Success Mentorix never collects fees."
+   }
+  ],
+  "title": "Galgotias University Online Fees 2027: Courses & Admission",
+  "desc": "Galgotias University Online fees 2027 as published on galgotiasonline.edu.in. NAAC A+, UGC-DEB entitled. Courses, fee structure & admission.",
+  "checkedOn": "2026-12-19"
+ },
+ {
+  "slug": "jamia-hamdard",
+  "key": "jamia",
+  "name": "Jamia Hamdard Online",
+  "about": "Jamia Hamdard Online offers UGC-entitled online degrees. Fees on this page are as published on the university's own online admissions website (jamiahamdardonline.in), checked 19 Dec 2026.",
+  "location": "New Delhi",
+  "feesFrom": "₹14,000/sem",
+  "mode": "100% Online",
+  "chips": [
+   "NAAC A",
+   "UGC-DEB Entitled"
+  ],
+  "accreditations": [
+   "NAAC A",
+   "UGC DEB"
+  ],
+  "why": [],
+  "feeTables": [
+   {
+    "title": "Undergraduate (UG)",
+    "rows": [
+     {
+      "name": "Online BBA",
+      "programme": "online-bba-jamia-hamdard",
+      "total": 84500,
+      "oneTime": null,
+      "semester": 14000,
+      "annual": null
+     }
+    ]
+   },
+   {
+    "title": "Postgraduate (PG)",
+    "rows": [
+     {
+      "name": "Online MBA",
+      "programme": "online-mba-jamia-hamdard",
+      "total": 103500,
+      "oneTime": null,
+      "semester": 25750,
+      "annual": 51000
+     },
+     {
+      "name": "Online MCA",
+      "programme": "online-mca-jamia-hamdard",
+      "total": 87500,
+      "oneTime": null,
+      "semester": 21750,
+      "annual": 43000
+     }
+    ]
+   }
+  ],
+  "feeNote": "Totals include the one-time ₹500 registration fee. Jamia Hamdard's other online programmes are not listed here yet.",
+  "admission": [
+   {
+    "title": "Apply online",
+    "text": "Fill the application form on jamiahamdardonline.in."
+   },
+   {
+    "title": "Upload documents",
+    "text": "Marksheets and a government ID, as the university asks."
+   },
+   {
+    "title": "Pay the fee",
+    "text": "Pay the university directly through its own portal."
+   },
+   {
+    "title": "Start classes",
+    "text": "Get your login for the learning platform."
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is Jamia Hamdard Online UGC-DEB entitled?",
+    "a": "Jamia Hamdard Online states that its online programmes are UGC-entitled. Check the current list on deb.ugc.ac.in before you pay."
+   },
+   {
+    "q": "Who do I pay?",
+    "a": "Jamia Hamdard Online, directly, through its official admission portal. Success Mentorix never collects fees."
+   }
+  ],
+  "title": "Jamia Hamdard Online Fees 2027: Courses & Admission",
+  "desc": "Jamia Hamdard Online fees 2027 as published on jamiahamdardonline.in. NAAC A, UGC-DEB entitled. Courses, fee structure & admission.",
+  "checkedOn": "2026-12-19"
+ },
+ {
+  "slug": "lovely-professional-university",
+  "key": "lpu",
+  "name": "LPU Online",
+  "about": "LPU Online offers UGC-entitled online degrees. Fees on this page are as published on the university's own online admissions website (lpuonline.com), checked 19 Dec 2026.",
+  "location": "Phagwara, Punjab",
+  "feesFrom": "₹16,400/sem",
+  "mode": "100% Online",
+  "chips": [
+   "NAAC A++",
+   "UGC-DEB Entitled"
+  ],
+  "accreditations": [
+   "NAAC A++",
+   "UGC DEB",
+   "AICTE"
+  ],
+  "why": [],
+  "feeTables": [
+   {
+    "title": "Undergraduate (UG)",
+    "rows": [
+     {
+      "name": "Online BBA",
+      "programme": "online-bba-lovely-professional-university",
+      "total": 122400,
+      "oneTime": null,
+      "semester": 20400,
+      "annual": null
+     },
+     {
+      "name": "Online BCA",
+      "programme": "online-bca-lovely-professional-university",
+      "total": 122400,
+      "oneTime": null,
+      "semester": 20400,
+      "annual": null
+     },
+     {
+      "name": "Online BA",
+      "programme": "online-ba-lovely-professional-university",
+      "total": 98400,
+      "oneTime": null,
+      "semester": 16400,
+      "annual": null
+     }
+    ]
+   },
+   {
+    "title": "Postgraduate (PG)",
+    "rows": [
+     {
+      "name": "Online MBA",
+      "programme": "online-mba-lovely-professional-university",
+      "total": 161600,
+      "oneTime": null,
+      "semester": 40400,
+      "annual": null
+     },
+     {
+      "name": "Online MCA",
+      "programme": "online-mca-lovely-professional-university",
+      "total": 129600,
+      "oneTime": null,
+      "semester": 32400,
+      "annual": null
+     },
+     {
+      "name": "Online M.Com",
+      "programme": "online-mcom-lovely-professional-university",
+      "total": 81600,
+      "oneTime": null,
+      "semester": 20400,
+      "annual": null
+     },
+     {
+      "name": "Online MA (English)",
+      "programme": "online-ma-lovely-professional-university",
+      "total": 65600,
+      "oneTime": null,
+      "semester": 16400,
+      "annual": null
+     }
+    ]
+   }
+  ],
+  "feeNote": "Fees are the per-semester amounts LPU Online shows as applicable for Indian applicants (its listed actual fee is higher). They include a ₹2,000 exam fee each semester and exclude the ₹1,000 registration fee.",
+  "admission": [
+   {
+    "title": "Apply online",
+    "text": "Fill the application form on lpuonline.com."
+   },
+   {
+    "title": "Upload documents",
+    "text": "Marksheets and a government ID, as the university asks."
+   },
+   {
+    "title": "Pay the fee",
+    "text": "Pay the university directly through its own portal."
+   },
+   {
+    "title": "Start classes",
+    "text": "Get your login for the learning platform."
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is LPU Online UGC-DEB entitled?",
+    "a": "LPU Online states that its online programmes are UGC-entitled. Check the current list on deb.ugc.ac.in before you pay."
+   },
+   {
+    "q": "Who do I pay?",
+    "a": "LPU Online, directly, through its official admission portal. Success Mentorix never collects fees."
+   }
+  ],
+  "title": "LPU Online Fees 2027: Courses & Admission",
+  "desc": "LPU Online fees 2027 as published on lpuonline.com. NAAC A++, UGC-DEB entitled. Courses, fee structure & admission.",
+  "checkedOn": "2026-12-19"
+ },
+ {
+  "slug": "chandigarh-university",
+  "key": "cu",
+  "name": "Chandigarh University Online",
+  "about": "Chandigarh University Online offers UGC-entitled online degrees. Fees on this page are as published on the university's own online admissions website (onlinecu.in), checked 19 Dec 2026.",
+  "location": "Mohali, Punjab",
+  "feesFrom": "₹19,688/sem",
+  "mode": "100% Online",
+  "chips": [
+   "NAAC A+",
+   "UGC-DEB Entitled"
+  ],
+  "accreditations": [
+   "NAAC A+",
+   "UGC DEB"
+  ],
+  "why": [],
+  "feeTables": [
+   {
+    "title": "Undergraduate (UG)",
+    "rows": [
+     {
+      "name": "Online BBA",
+      "programme": "online-bba-chandigarh-university",
+      "total": 138749,
+      "oneTime": null,
+      "semester": 23125,
+      "annual": 46250
+     },
+     {
+      "name": "Online BCA",
+      "programme": "online-bca-chandigarh-university",
+      "total": 139500,
+      "oneTime": null,
+      "semester": 23250,
+      "annual": 46500
+     },
+     {
+      "name": "Online BA",
+      "programme": "online-ba-chandigarh-university",
+      "total": 131250,
+      "oneTime": null,
+      "semester": 21875,
+      "annual": null
+     }
+    ]
+   },
+   {
+    "title": "Postgraduate (PG)",
+    "rows": [
+     {
+      "name": "Online MBA",
+      "programme": "online-mba-chandigarh-university",
+      "total": 175125,
+      "oneTime": null,
+      "semester": 43781,
+      "annual": 87563
+     },
+     {
+      "name": "Online MCA",
+      "programme": "online-mca-chandigarh-university",
+      "total": 131250,
+      "oneTime": null,
+      "semester": 32813,
+      "annual": 65625
+     },
+     {
+      "name": "Online MA (English)",
+      "programme": "online-ma-chandigarh-university",
+      "total": 78750,
+      "oneTime": null,
+      "semester": 19688,
+      "annual": null
+     }
+    ]
+   }
+  ],
+  "feeNote": "Fees are after the early-bird scholarship CU Online currently shows (standard fees: MBA ₹2,33,500, MCA ₹1,75,000, BBA ₹1,84,998, BCA ₹1,86,000, BA ₹1,75,000, MA ₹1,05,000). Versions with extra value-added certificates cost more.",
+  "admission": [
+   {
+    "title": "Apply online",
+    "text": "Fill the application form on onlinecu.in."
+   },
+   {
+    "title": "Upload documents",
+    "text": "Marksheets and a government ID, as the university asks."
+   },
+   {
+    "title": "Pay the fee",
+    "text": "Pay the university directly through its own portal."
+   },
+   {
+    "title": "Start classes",
+    "text": "Get your login for the learning platform."
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is Chandigarh University Online UGC-DEB entitled?",
+    "a": "Chandigarh University Online states that its online programmes are UGC-entitled. Check the current list on deb.ugc.ac.in before you pay."
+   },
+   {
+    "q": "Who do I pay?",
+    "a": "Chandigarh University Online, directly, through its official admission portal. Success Mentorix never collects fees."
+   }
+  ],
+  "title": "Chandigarh University Online Fees 2027: Courses & Admission",
+  "desc": "Chandigarh University Online fees 2027 as published on onlinecu.in. NAAC A+, UGC-DEB entitled. Courses, fee structure & admission.",
+  "checkedOn": "2026-12-19"
+ },
+ {
+  "slug": "dy-patil-vidyapeeth",
+  "key": "dpu",
+  "name": "DPU Online (Dr. D. Y. Patil Vidyapeeth)",
+  "about": "DPU Online (Dr. D. Y. Patil Vidyapeeth) offers UGC-entitled online degrees. Fees on this page are as published on the university's own online admissions website (dypatilonline.com), checked 19 Dec 2026.",
+  "location": "Pimpri, Pune, Maharashtra",
+  "feesFrom": "₹18,750/sem",
+  "mode": "100% Online",
+  "chips": [
+   "NAAC A++",
+   "UGC-DEB Entitled"
+  ],
+  "accreditations": [
+   "NAAC A++",
+   "UGC DEB",
+   "AICTE"
+  ],
+  "why": [],
+  "feeTables": [
+   {
+    "title": "Undergraduate (UG)",
+    "rows": [
+     {
+      "name": "Online BBA",
+      "programme": "online-bba-dy-patil-vidyapeeth",
+      "total": 145400,
+      "oneTime": null,
+      "semester": null,
+      "annual": null
+     },
+     {
+      "name": "Online BCA",
+      "programme": "online-bca-dy-patil-vidyapeeth",
+      "total": 125000,
+      "oneTime": null,
+      "semester": null,
+      "annual": null
+     },
+     {
+      "name": "Online B.Com",
+      "programme": "online-bcom-dy-patil-vidyapeeth",
+      "total": 75000,
+      "oneTime": null,
+      "semester": null,
+      "annual": null
+     }
+    ]
+   },
+   {
+    "title": "Postgraduate (PG)",
+    "rows": [
+     {
+      "name": "Online MBA",
+      "programme": "online-mba-dy-patil-vidyapeeth",
+      "total": 189400,
+      "oneTime": null,
+      "semester": null,
+      "annual": null
+     },
+     {
+      "name": "Online MCA",
+      "programme": "online-mca-dy-patil-vidyapeeth",
+      "total": 140000,
+      "oneTime": null,
+      "semester": null,
+      "annual": null
+     }
+    ]
+   }
+  ],
+  "feeNote": "Semester fees differ by semester (for example, the Online MBA is ₹50,000, ₹50,000, ₹45,000 and ₹44,400). BBA and BCA totals are for the 3-year degree.",
+  "admission": [
+   {
+    "title": "Apply online",
+    "text": "Fill the application form on dypatilonline.com."
+   },
+   {
+    "title": "Upload documents",
+    "text": "Marksheets and a government ID, as the university asks."
+   },
+   {
+    "title": "Pay the fee",
+    "text": "Pay the university directly through its own portal."
+   },
+   {
+    "title": "Start classes",
+    "text": "Get your login for the learning platform."
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is DPU Online (Dr. D. Y. Patil Vidyapeeth) UGC-DEB entitled?",
+    "a": "DPU Online (Dr. D. Y. Patil Vidyapeeth) states that its online programmes are UGC-entitled. Check the current list on deb.ugc.ac.in before you pay."
+   },
+   {
+    "q": "Who do I pay?",
+    "a": "DPU Online (Dr. D. Y. Patil Vidyapeeth), directly, through its official admission portal. Success Mentorix never collects fees."
+   }
+  ],
+  "title": "DPU Online (Dr. D. Y. Patil Vidyapeeth) Fees 2027: Courses & Admission",
+  "desc": "DPU Online (Dr. D. Y. Patil Vidyapeeth) fees 2027 as published on dypatilonline.com. NAAC A++, UGC-DEB entitled. Courses, fee structure & admission.",
+  "checkedOn": "2026-12-19"
+ },
+ {
+  "slug": "nmims-online",
+  "key": "nmims",
+  "name": "NMIMS CDOE (Online)",
+  "about": "NMIMS CDOE (Online) offers UGC-entitled online degrees. Fees on this page are as published on the university's own online admissions website (online.nmims.edu), checked 19 Dec 2026.",
+  "location": "Mumbai, Maharashtra",
+  "feesFrom": "₹18,000/sem",
+  "mode": "100% Online",
+  "chips": [
+   "NAAC A++",
+   "UGC-DEB Entitled"
+  ],
+  "accreditations": [
+   "NAAC A++",
+   "UGC DEB"
+  ],
+  "why": [],
+  "feeTables": [
+   {
+    "title": "Undergraduate (UG)",
+    "rows": [
+     {
+      "name": "Online BBA",
+      "programme": "online-bba-nmims-online",
+      "total": 150000,
+      "oneTime": null,
+      "semester": 25000,
+      "annual": 47000
+     },
+     {
+      "name": "Online B.Com",
+      "programme": "online-bcom-nmims-online",
+      "total": 108000,
+      "oneTime": 94000,
+      "semester": 18000,
+      "annual": 33000
+     }
+    ]
+   },
+   {
+    "title": "Postgraduate (PG)",
+    "rows": [
+     {
+      "name": "Online MBA",
+      "programme": "online-mba-nmims-online",
+      "total": 220000,
+      "oneTime": 196000,
+      "semester": 55000,
+      "annual": 105000
+     }
+    ]
+   }
+  ],
+  "feeNote": "A ₹1,200 admission processing fee applies. Exam fees are extra (₹800 per subject per attempt). Paying yearly or the full fee at once costs less, as shown.",
+  "admission": [
+   {
+    "title": "Apply online",
+    "text": "Fill the application form on online.nmims.edu."
+   },
+   {
+    "title": "Upload documents",
+    "text": "Marksheets and a government ID, as the university asks."
+   },
+   {
+    "title": "Pay the fee",
+    "text": "Pay the university directly through its own portal."
+   },
+   {
+    "title": "Start classes",
+    "text": "Get your login for the learning platform."
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is NMIMS CDOE (Online) UGC-DEB entitled?",
+    "a": "NMIMS CDOE (Online) states that its online programmes are UGC-entitled. Check the current list on deb.ugc.ac.in before you pay."
+   },
+   {
+    "q": "Who do I pay?",
+    "a": "NMIMS CDOE (Online), directly, through its official admission portal. Success Mentorix never collects fees."
+   }
+  ],
+  "title": "NMIMS CDOE (Online) Fees 2027: Courses & Admission",
+  "desc": "NMIMS CDOE (Online) fees 2027 as published on online.nmims.edu. NAAC A++, UGC-DEB entitled. Courses, fee structure & admission.",
+  "checkedOn": "2026-12-19"
+ },
+ {
+  "slug": "gla-university",
+  "key": "gla",
+  "name": "GLA University Online",
+  "about": "GLA University Online offers UGC-entitled online degrees. Fees on this page are as published on the university's own online admissions website (glaonline.com), checked 19 Dec 2026.",
+  "location": "Mathura, Uttar Pradesh",
+  "feesFrom": "₹10,000/sem",
+  "mode": "100% Online",
+  "chips": [
+   "NAAC A+",
+   "UGC-DEB Entitled"
+  ],
+  "accreditations": [
+   "NAAC A+",
+   "UGC DEB"
+  ],
+  "why": [],
+  "feeTables": [
+   {
+    "title": "Undergraduate (UG)",
+    "rows": [
+     {
+      "name": "Online BBA",
+      "programme": "online-bba-gla-university",
+      "total": 88500,
+      "oneTime": 85500,
+      "semester": 14750,
+      "annual": 29500
+     },
+     {
+      "name": "Online BCA",
+      "programme": "online-bca-gla-university",
+      "total": 88500,
+      "oneTime": 85500,
+      "semester": 14750,
+      "annual": 29500
+     },
+     {
+      "name": "Online B.Com (Hons)",
+      "programme": "online-bcom-gla-university",
+      "total": 60000,
+      "oneTime": 57000,
+      "semester": 10000,
+      "annual": 20000
+     }
+    ]
+   },
+   {
+    "title": "Postgraduate (PG)",
+    "rows": [
+     {
+      "name": "Online MBA",
+      "programme": "online-mba-gla-university",
+      "total": 97000,
+      "oneTime": 93000,
+      "semester": 24250,
+      "annual": 48500
+     },
+     {
+      "name": "Online MCA",
+      "programme": "online-mca-gla-university",
+      "total": 86000,
+      "oneTime": 82000,
+      "semester": 21500,
+      "annual": 43000
+     }
+    ]
+   }
+  ],
+  "feeNote": "Tuition shown. A ₹500 registration fee, ₹1,800 alumni fee and exam fees (₹1,500 per semester) are extra. Paying the full fee at once saves ₹4,000 (MBA, MCA) or ₹3,000 (BBA, BCA, B.Com).",
+  "admission": [
+   {
+    "title": "Apply online",
+    "text": "Fill the application form on glaonline.com."
+   },
+   {
+    "title": "Upload documents",
+    "text": "Marksheets and a government ID, as the university asks."
+   },
+   {
+    "title": "Pay the fee",
+    "text": "Pay the university directly through its own portal."
+   },
+   {
+    "title": "Start classes",
+    "text": "Get your login for the learning platform."
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is GLA University Online UGC-DEB entitled?",
+    "a": "GLA University Online states that its online programmes are UGC-entitled. Check the current list on deb.ugc.ac.in before you pay."
+   },
+   {
+    "q": "Who do I pay?",
+    "a": "GLA University Online, directly, through its official admission portal. Success Mentorix never collects fees."
+   }
+  ],
+  "title": "GLA University Online Fees 2027: Courses & Admission",
+  "desc": "GLA University Online fees 2027 as published on glaonline.com. NAAC A+, UGC-DEB entitled. Courses, fee structure & admission.",
+  "checkedOn": "2026-12-19"
+ },
+ {
+  "slug": "sgt-university",
+  "key": "sgt",
+  "name": "SGT University Online",
+  "about": "SGT University Online offers UGC-entitled online degrees. Fees on this page are as published on the university's own online admissions website (sgtonline.in), checked 19 Dec 2026.",
+  "location": "Gurugram, Haryana",
+  "feesFrom": "₹20,500/sem",
+  "mode": "100% Online",
+  "chips": [
+   "NAAC A+",
+   "UGC-DEB Entitled"
+  ],
+  "accreditations": [
+   "NAAC A+",
+   "UGC DEB"
+  ],
+  "why": [],
+  "feeTables": [
+   {
+    "title": "Undergraduate (UG)",
+    "rows": [
+     {
+      "name": "Online BBA",
+      "programme": "online-bba-sgt-university",
+      "total": 138000,
+      "oneTime": null,
+      "semester": 23000,
+      "annual": null
+     },
+     {
+      "name": "Online BCA",
+      "programme": "online-bca-sgt-university",
+      "total": 138000,
+      "oneTime": null,
+      "semester": 23000,
+      "annual": null
+     },
+     {
+      "name": "Online B.Com",
+      "programme": "online-bcom-sgt-university",
+      "total": 123000,
+      "oneTime": null,
+      "semester": 20500,
+      "annual": null
+     }
+    ]
+   },
+   {
+    "title": "Postgraduate (PG)",
+    "rows": [
+     {
+      "name": "Online MBA",
+      "programme": "online-mba-sgt-university",
+      "total": 140000,
+      "oneTime": null,
+      "semester": 35000,
+      "annual": null
+     },
+     {
+      "name": "Online MCA",
+      "programme": "online-mca-sgt-university",
+      "total": 140000,
+      "oneTime": null,
+      "semester": 35000,
+      "annual": null
+     }
+    ]
+   }
+  ],
+  "feeNote": "Per-semester fees as SGT Online publishes them.",
+  "admission": [
+   {
+    "title": "Apply online",
+    "text": "Fill the application form on sgtonline.in."
+   },
+   {
+    "title": "Upload documents",
+    "text": "Marksheets and a government ID, as the university asks."
+   },
+   {
+    "title": "Pay the fee",
+    "text": "Pay the university directly through its own portal."
+   },
+   {
+    "title": "Start classes",
+    "text": "Get your login for the learning platform."
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is SGT University Online UGC-DEB entitled?",
+    "a": "SGT University Online states that its online programmes are UGC-entitled. Check the current list on deb.ugc.ac.in before you pay."
+   },
+   {
+    "q": "Who do I pay?",
+    "a": "SGT University Online, directly, through its official admission portal. Success Mentorix never collects fees."
+   }
+  ],
+  "title": "SGT University Online Fees 2027: Courses & Admission",
+  "desc": "SGT University Online fees 2027 as published on sgtonline.in. NAAC A+, UGC-DEB entitled. Courses, fee structure & admission.",
+  "checkedOn": "2026-12-19"
+ },
+ {
+  "slug": "shoolini-university",
+  "key": "shoolini",
+  "name": "Shoolini University Online",
+  "about": "Shoolini University Online offers UGC-entitled online degrees. Fees on this page are as published on the university's own online admissions website (shoolini.online), checked 19 Dec 2026.",
+  "location": "Solan, Himachal Pradesh",
+  "feesFrom": "₹15,000/sem",
+  "mode": "100% Online",
+  "chips": [
+   "NAAC A+",
+   "UGC-DEB Entitled"
+  ],
+  "accreditations": [
+   "NAAC A+",
+   "UGC DEB"
+  ],
+  "why": [],
+  "feeTables": [
+   {
+    "title": "Undergraduate (UG)",
+    "rows": [
+     {
+      "name": "Online BBA",
+      "programme": "online-bba-shoolini-university",
+      "total": 96000,
+      "oneTime": null,
+      "semester": 16000,
+      "annual": null
+     },
+     {
+      "name": "Online BCA",
+      "programme": "online-bca-shoolini-university",
+      "total": 96000,
+      "oneTime": null,
+      "semester": 16000,
+      "annual": null
+     },
+     {
+      "name": "Online B.Com (Hons)",
+      "programme": "online-bcom-shoolini-university",
+      "total": 90000,
+      "oneTime": null,
+      "semester": 15000,
+      "annual": null
+     }
+    ]
+   },
+   {
+    "title": "Postgraduate (PG)",
+    "rows": [
+     {
+      "name": "Online MBA",
+      "programme": "online-mba-shoolini-university",
+      "total": 130000,
+      "oneTime": null,
+      "semester": 32500,
+      "annual": null
+     },
+     {
+      "name": "Online MCA",
+      "programme": "online-mca-shoolini-university",
+      "total": 125000,
+      "oneTime": null,
+      "semester": 31250,
+      "annual": null
+     }
+    ]
+   }
+  ],
+  "feeNote": "Fees are after the standard scholarship Shoolini Online currently shows (regular fees: MBA and MCA ₹2,00,000, BBA and BCA ₹1,35,000, B.Com ₹1,20,000). A ₹500 application fee applies.",
+  "admission": [
+   {
+    "title": "Apply online",
+    "text": "Fill the application form on shoolini.online."
+   },
+   {
+    "title": "Upload documents",
+    "text": "Marksheets and a government ID, as the university asks."
+   },
+   {
+    "title": "Pay the fee",
+    "text": "Pay the university directly through its own portal."
+   },
+   {
+    "title": "Start classes",
+    "text": "Get your login for the learning platform."
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is Shoolini University Online UGC-DEB entitled?",
+    "a": "Shoolini University Online states that its online programmes are UGC-entitled. Check the current list on deb.ugc.ac.in before you pay."
+   },
+   {
+    "q": "Who do I pay?",
+    "a": "Shoolini University Online, directly, through its official admission portal. Success Mentorix never collects fees."
+   }
+  ],
+  "title": "Shoolini University Online Fees 2027: Courses & Admission",
+  "desc": "Shoolini University Online fees 2027 as published on shoolini.online. NAAC A+, UGC-DEB entitled. Courses, fee structure & admission.",
+  "checkedOn": "2026-12-19"
  }
 ]

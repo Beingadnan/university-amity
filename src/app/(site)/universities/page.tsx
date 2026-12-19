@@ -17,7 +17,7 @@ export default function UniversitiesPage() {
   return (
     <>
       <JsonLd data={crumbsJsonLd(SITE.url, crumbs)} />
-      <PageHero crumbs={crumbs} title="UGC-DEB entitled online universities" lead="Four universities compared on accreditation, published fees and the programmes each offers. Add any two or three to compare them side by side." />
+      <PageHero crumbs={crumbs} title="UGC-DEB entitled online universities" lead={`${universities.length} universities compared on accreditation, published fees and the programmes each offers. Add any two or three to compare them side by side.`} />
       <section className="sec">
         <div className="wrap">
           <div className="sec__head"><h2>Compare at a glance</h2></div>

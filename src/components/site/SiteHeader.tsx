@@ -6,8 +6,6 @@ import MobileMenu from "./MobileMenu";
 import CompareCount from "./CompareCount";
 import { degreeMenu, universityMenu } from "./nav";
 import { Chevron } from "./icons";
-import ProgrammeSearch from "./ProgrammeSearch";
-import { searchIndex } from "./searchIndex";
 
 export default function SiteHeader() {
   const degrees = degreeMenu();
@@ -36,7 +34,7 @@ export default function SiteHeader() {
       <div className="wrap sm-header__bar">
         <Link className="sm-brand" href="/" aria-label="Success Mentorix home">
           <Image src="/brand/successmentorix-logo.png" alt="" width={44} height={45} priority />
-          <span className="cs-word"><span>Success</span><b>Mentorix</b><small>.com</small></span>
+          <span className="cs-word lh-word"><span>Success</span><b>Mentorix</b><i>.</i></span>
         </Link>
         <HeaderMenus>
           <details className="sm-menu">
@@ -74,16 +72,11 @@ export default function SiteHeader() {
             </div>
           </details>
           <Link href="/college-predictor" className="cs-fit"><span className="cs-fit__tag">Free tool</span><span className="cs-fit__label"><span aria-hidden="true">✦</span> Find your fit</span></Link>
-          <Link href="/compare" className="sm-compare-link cs-hide">Compare <CompareCount /></Link>
+          <Link href="/compare" className="sm-compare-link">Compare <CompareCount /></Link>
         </HeaderMenus>
         <div className="sm-header__actions">
-          <div className="cs-search">
-            <span className="cs-search__tag">Instant</span>
-            <ProgrammeSearch items={searchIndex()} label="Search programmes and universities" />
-          </div>
-          <a className="cs-headset" href={`tel:+${SITE.phone}`} aria-label={`Talk to a counsellor: call ${phoneDisplay()}`}>
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2" /><rect x="3" y="13" width="4" height="6" rx="1.5" /><rect x="17" y="13" width="4" height="6" rx="1.5" /><path d="M19 19c0 1.5-1.5 2.5-4 2.5h-2" /></svg>
-          </a>
+          <a className="lh-call num" href={`tel:+${SITE.phone}`} aria-label={`Call ${phoneDisplay()}`}>Call<span className="lh-call__num"> {phoneDisplay()}</span><span className="lh-call__us"> us</span></a>
+          <Link className="lh-pill" href="/career-counselling">Free Counselling</Link>
           <MobileMenu
             degrees={degrees.map((d) => ({ href: d.href, label: `Online ${d.short}`, meta: d.from }))}
             unis={unis.map((u) => ({ href: u.href, label: u.name, meta: u.naac }))}

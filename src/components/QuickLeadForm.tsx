@@ -287,7 +287,7 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
 
         <label className="qf__consent">
           <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-          <span>I agree that a counsellor may call, SMS or WhatsApp me about this enquiry, and that my number may be used in scrambled form to measure ads.</span>
+          <span>I agree that Success Mentorix may call, SMS or WhatsApp me about this enquiry, and that my number may be used in scrambled form to measure ads.</span>
         </label>
 
         <button type="submit" className="pillbtn pillbtn--gold qf__submit" aria-busy={busy || undefined} disabled={busy}>

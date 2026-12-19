@@ -28,6 +28,8 @@ export type University = {
   faqs: Faq[];
   title: string;
   desc: string;
+  /** Date this university's fees were last checked, if different from SITE.feesCheckedOn. */
+  checkedOn?: string;
 };
 
 export type Programme = {
@@ -122,6 +124,15 @@ export const SHORT: Record<string, string> = {
   "manipal-university-jaipur": "MUJ",
   "sikkim-manipal-university": "SMU",
   "uttaranchal-university": "Uttaranchal",
+  "galgotias-university": "Galgotias",
+  "jamia-hamdard": "Jamia Hamdard",
+  "lovely-professional-university": "LPU",
+  "chandigarh-university": "CU",
+  "dy-patil-vidyapeeth": "DPU",
+  "nmims-online": "NMIMS",
+  "gla-university": "GLA",
+  "sgt-university": "SGT",
+  "shoolini-university": "Shoolini",
 };
 
 export const universityBySlug = Object.fromEntries(universities.map((u) => [u.slug, u])) as Record<string, University>;
@@ -198,3 +209,18 @@ for (const list of [universities, programmes, courses, compares, cities] as { fa
 
 import homeFaqsJson from "./home-faqs.json";
 export const homeFaqs: Faq[] = (homeFaqsJson as Faq[]).map((f) => ({ q: f.q.replace("SuccessMentorix", "Success Mentorix"), a: cleanClaims(f.a) }));
+
+/** Who each degree suits, in one line. */
+export const BEST_FOR: Record<DegreeKey, string> = {
+  mba: "Best for working professionals moving into management.",
+  mca: "Best for graduates moving into software and IT roles.",
+  mcom: "Best for commerce graduates in accounts and finance.",
+  ma: "Best for graduates in media, policy and the humanities.",
+  bba: "Best for 12th-pass students heading into business.",
+  bca: "Best for 12th-pass students who want to build software.",
+  bcom: "Best for 12th-pass students into accounts and banking.",
+  ba: "Best for a flexible degree alongside work or exam prep.",
+};
+
+/** ₹1,20,000 → "₹1.2L"; used where a fee range must fit one line. */
+export const lakh = (n: number | null) => (n == null ? "–" : n < 100000 ? `₹${Math.round(n / 1000)}K` : `₹${(n / 100000).toFixed(2).replace(/\.?0+$/, "")}L`);

@@ -36,6 +36,7 @@ export default function SiteFooter() {
               <li><Link href="/collaborate">Partner With Us</Link></li>
               <li><Link href="/faqs">FAQs</Link></li>
               <li><Link href="/question-answer">Ask Any Question</Link></li>
+              <li><Link href="/blogs">Guides</Link></li>
             </ul>
           </div>
           <div className="cs-footer__group">

@@ -143,14 +143,27 @@ export function CsStats({ quote, items }: { quote: string; items: [string, strin
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- photo kept so existing callers need no change
 export function CsEnquiry({ photo, defaultCourse = "", defaultUniversity = "" }: { photo: Photo; defaultCourse?: string; defaultUniversity?: string }) {
   return (
-    <section className="h-sec d-enq" id="enquire">
+    <section className="cs-enq" id="enquire" aria-labelledby="enq-h">
       <div className="wrap">
-        <p className="d-enq__hello"><span aria-hidden="true">👋</span> Hello <b>Future Leader!</b><br />Let&rsquo;s Turn Your <mark>Dreams into Degrees</mark></p>
-        <div className="d-enq__grid">
-          <div className="d-enq__photo"><CsImg p={photo} sizes="(max-width: 899px) 100vw, 55vw" /></div>
-          <LeadForm id="enquire-form" title="Get free counselling" intro="A counsellor calls you back with fees, eligibility and the next intake." courses={courseOptions} universities={universityOptions} defaultCourse={defaultCourse} defaultUniversity={defaultUniversity} compact />
+        <div className="cs-enq__card">
+          <div className="cs-enq__copy">
+            <p className="cs-enq__kicker">Free counselling</p>
+            <h2 id="enq-h" className="cs-enq__title">Not sure which university? <em>Ask us, free.</em></h2>
+            <p className="cs-enq__sub">Leave your number and a counsellor calls you back. No charge, no obligation to apply.</p>
+            <ul className="cs-enq__list">
+              <li>Fees, EMI and eligibility for every university that fits you</li>
+              <li>Help choosing a specialisation and an intake</li>
+              <li>You apply and pay on the university&apos;s own website</li>
+            </ul>
+            <div className="cs-enq__who">
+              <span className="cs-enq__ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg></span>
+              <p>Monday to Saturday, 9:00 to 18:00. Or call <a href={`tel:+${SITE.phone}`} className="num">{phoneDisplay()}</a>.</p>
+            </div>
+          </div>
+          <LeadForm id="enquire-form" title="Request a call back" intro="Takes under a minute." courses={courseOptions} universities={universityOptions} defaultCourse={defaultCourse} defaultUniversity={defaultUniversity} compact />
         </div>
       </div>
     </section>

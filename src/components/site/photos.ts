@@ -40,3 +40,10 @@ export const PX = {
 
 /** One photo per degree, used on cards and degree pages. */
 export const DEGREE_PHOTO: Record<string, Photo> = { mba: PX.proWoman, mca: PX.studentMan, mcom: PX.graduateProud, ma: PX.studyDuo, bba: PX.studentsLawn, bca: PX.studentSmile, bcom: PX.studentWoman, ba: PX.graduates };
+
+/** High-resolution hero photos from Pexels (free licence). `pos` is the object-position that keeps faces in view. */
+export const HERO = {
+  onlineClass: { ...local("hero-online-class", [960, 1600, 2400], 1600 / 2400, "A smiling student in a headset attending an online class on her laptop"), pos: "60% 22%" },
+  workingCouple: { ...local("hero-working-couple", [960, 1600, 2400], 1600 / 2400, "A working professional at his laptop with a colleague beside him"), pos: "62% 28%" },
+  studentsBooks: { ...local("hero-students-books", [960, 1600, 2400], 1600 / 2400, "College students reading and talking together outdoors"), pos: "68% 16%" },
+};

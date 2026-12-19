@@ -6,14 +6,14 @@ import Icon from "./Icon";
  * "Why Amity" bento. Every figure is Amity's own published claim (see amityFacts); the small
  * interface drawings are illustrations of the feature, not screenshots or real student data.
  */
-export default function WhyAmity({ degree }: { degree?: string } = {}) {
+export default function WhyAmity() {
   const f = amityFacts;
   return (
     <section className="why" aria-labelledby="why-h" data-reveal>
       <div className="container">
         <div className="why__head">
-          <h2 id="why-h" className="sec__h sec__h--light">Why students choose Amity University Online</h2>
-          <p>A recognised degree, a full online campus and career help, backed by Amity&rsquo;s {f.years}+ years in education.</p>
+          <h2 id="why-h" className="sec__h sec__h--light">What Amity University Online says about its programmes</h2>
+          <p>Figures and features as Amity University Online publishes them on amityonline.com. Success Mentorix has not verified them independently.</p>
         </div>
 
         <ul className="bento">
@@ -28,15 +28,12 @@ export default function WhyAmity({ degree }: { degree?: string } = {}) {
           </li>
 
           <li className="tile">
-            <div className="art art--cert">
-              <span className="cert__uni">Amity University Online</span>
-              <span className="cert__deg" aria-hidden="true">{degree ?? "Online degree programmes"}</span>
-              <span className="cert__line" aria-hidden="true" />
-              <span className="cert__by">Entitled by</span>
-              <span className="cert__ugctext">University Grants Commission (UGC)</span>
+            <div className="art art--chips" aria-hidden="true">
+              <span><Icon name="check" size={14} /> UGC-DEB entitled</span>
+              <span><Icon name="check" size={14} /> Online mode</span>
             </div>
             <h3 className="tile__h">A UGC-entitled degree</h3>
-            <p>Amity states its online degrees are equivalent to its on-campus degrees.</p>
+            <p>Amity states its online degrees are equivalent to its on-campus degrees. Check the UGC-DEB list on deb.ugc.ac.in.</p>
           </li>
 
           <li className="tile">

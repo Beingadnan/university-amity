@@ -6,7 +6,7 @@ import { Search } from "./icons";
 export type SearchItem = { href: string; label: string; meta: string; terms: string };
 
 /** Type-ahead over programmes and universities. Without JavaScript the field submits to /courses. */
-export default function ProgrammeSearch({ items, label = "Search a programme or university" }: { items: SearchItem[]; label?: string }) {
+export default function ProgrammeSearch({ items, label = "Search a programme or university", submitLabel, placeholder = "Try MBA, BCA or Amity" }: { items: SearchItem[]; label?: string; submitLabel?: string; placeholder?: string }) {
   const id = useId();
   const router = useRouter();
   const [q, setQ] = useState("");
@@ -18,14 +18,14 @@ export default function ProgrammeSearch({ items, label = "Search a programme or 
     return items.filter((i) => words.every((w) => i.terms.includes(w))).slice(0, 8);
   }, [q, items]);
   return (
-    <form className="search" role="search" action="/courses" onSubmit={(e) => { e.preventDefault(); const r = results[active]; if (r) router.push(r.href); }}>
+    <form className="search" role="search" action="/courses" onSubmit={(e) => { e.preventDefault(); const r = results[active] ?? results[0]; router.push(r ? r.href : "/courses"); }}>
       <label htmlFor={id}>{label}</label>
       <span className="search__icon"><Search /></span>
       <input
         id={id}
         name="q"
         type="search"
-        placeholder="Try MBA, BCA or Amity"
+        placeholder={placeholder}
         autoComplete="off"
         role="combobox"
         aria-expanded={open && q.length > 0}
@@ -53,6 +53,7 @@ export default function ProgrammeSearch({ items, label = "Search a programme or 
           ))}
         </ul>
       )}
+      {submitLabel && <button type="submit" className="search__go">{submitLabel}</button>}
     </form>
   );
 }
