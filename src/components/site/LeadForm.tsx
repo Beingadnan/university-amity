@@ -19,6 +19,8 @@ type Props = {
 };
 
 const NAME_RE = /^[\p{L}][\p{L} .'-]{1,59}$/u;
+/** Set once a visitor has sent an enquiry in this tab, so the timed pop-up stops asking. */
+export const SITE_LEAD_DONE_KEY = "sm_site_lead_done";
 const TRACKED = ["gclid", "gbraid", "wbraid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
 
 function tracking(): Record<string, string> {
@@ -79,6 +81,9 @@ export default function LeadForm({ title = "Get free counselling", intro = "A co
         setState("idle");
         return;
       }
+      try {
+        sessionStorage.setItem(SITE_LEAD_DONE_KEY, "1");
+      } catch {}
       track("generate_lead", { course, university: university || "undecided", page: window.location.pathname });
       const label = process.env.NEXT_PUBLIC_GADS_LEAD_LABEL;
       const gads = process.env.NEXT_PUBLIC_GADS_ID;

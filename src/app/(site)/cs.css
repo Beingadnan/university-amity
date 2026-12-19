@@ -1653,3 +1653,21 @@ body { background: var(--h-bg); }
 .pt-contact .lead.pt-lead form { grid-template-columns: minmax(0, 1fr); }
 .pt-contact__small { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 @media (max-width: 599px) { .pt-contact .lead.pt-lead { padding: 18px 14px; } }
+
+/* Timed enquiry pop-up (SitePopup) */
+.sp-pop { padding: 0; border: 0; background: transparent; width: min(30rem, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow: auto; }
+.sp-pop::backdrop { background: rgb(17 17 17 / 0.62); }
+.sp-pop__card { position: relative; border-radius: 22px; overflow: hidden; background: #fff; color: var(--h-ink); box-shadow: 0 24px 60px rgb(0 0 0 / 0.3); }
+.sp-pop__top { padding: 20px 56px 16px 22px; background: #171717; background-image: radial-gradient(80% 90% at 100% 0%, rgb(226 27 27 / 0.4) 0%, transparent 70%); color: #fff; }
+.sp-pop__brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
+.sp-pop__brand img { border-radius: 8px; background: #fff; }
+.sp-pop__ticks { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 0.85rem; color: rgb(255 255 255 / 0.85); }
+.sp-pop__ticks li::before { content: "✓ "; color: #7bd88f; font-weight: 700; }
+.sp-pop__x { position: absolute; top: 10px; right: 10px; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.12); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+.sp-pop__x:hover { background: rgb(255 255 255 / 0.22); }
+.sp-pop__x:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.sp-pop .lead { margin: 0; border: 0; border-radius: 0; box-shadow: none; width: auto; max-width: 100%; }
+.sp-pop .lead form { grid-template-columns: minmax(0, 1fr); }
+@media (prefers-reduced-motion: no-preference) { .sp-pop[open] { animation: sp-pop-in 0.25s ease-out; } }
+@keyframes sp-pop-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (max-width: 599px) { .sp-pop .lead { padding: 18px 16px; } .sp-pop__top { padding: 16px 52px 14px 16px; } }

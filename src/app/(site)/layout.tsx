@@ -7,6 +7,8 @@ import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import CompareTray from "@/components/site/CompareTray";
 import TrackClicks from "@/components/site/Track";
+import SitePopup from "@/components/site/SitePopup";
+import { courseOptions, universityOptions } from "@/components/site/leadOptions";
 import JsonLd from "@/components/JsonLd";
 import { SHORT, SITE, universities } from "@/content/site";
 
@@ -54,6 +56,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <CompareTray names={names} />
         <TrackClicks />
+        <SitePopup courses={courseOptions} universities={universityOptions} count={universities.length} />
         {gadsId && /^AW-\d+$/.test(gadsId) && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${gadsId}`} strategy="afterInteractive" />
