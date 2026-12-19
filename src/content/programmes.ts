@@ -357,7 +357,7 @@ export const intake = {
 
 export const counsellor = {
   company: "Success Mentorix",
-  site: "https://successmentorix.com",
+  site: "https://www.successmentorix.com",
   /** Fill before launch: digits with country code, e.g. 919876543210. Buttons stay hidden while empty. */
   phone: "917267919626",
   whatsapp: "",
@@ -390,7 +390,8 @@ export const AMITY_BASE = "/amity";
 export function amityPath(slug: string): string {
   return `${AMITY_BASE}/${slug.replace(/^online-/, "")}`;
 }
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://online.successmentorix.com").replace(/\/$/, "");
+// The Amity pages live under /amity on the main site; the old online. subdomain no longer exists.
+export const SITE_URL = (process.env.NEXT_PUBLIC_MAIN_SITE_URL || "https://www.successmentorix.com").replace(/\/$/, "");
 
 export type EligibilityOption = { label: string; qualification: string; verdict: string; tone: "yes" | "maybe" | "no" };
 

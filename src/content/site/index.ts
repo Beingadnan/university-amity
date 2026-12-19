@@ -181,7 +181,7 @@ export const SITE = {
   registeredOffice: "12/279, Gandhi Nagar Shuklaganj, Netuwa, Gangaghat, Unnao, Uttar Pradesh 209861",
   /** Counselling office (confirmed current by the owner, 16 Dec 2026). */
   office: { label: "Noida office", address: "A-84, Office No. S6, 2nd Floor, Sector 4, Noida, Uttar Pradesh 201301", street: "A-84, Office No. S6, 2nd Floor, Sector 4", locality: "Noida", postalCode: "201301", map: "https://www.google.com/maps/search/?api=1&query=A-84%2C%20Sector%204%2C%20Noida%2C%20Uttar%20Pradesh%20201301" },
-  url: (process.env.NEXT_PUBLIC_MAIN_SITE_URL || "https://successmentorix.com").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_MAIN_SITE_URL || "https://www.successmentorix.com").replace(/\/$/, ""),
   /** The approved business statement. Use it wherever the site describes who we are. */
   statement:
     "SuccessMentorix Pvt. Ltd. is an independent education counselling and lead generation company. We provide information and counselling support for online higher education programs through our education aggregation partners. This website is independently operated by SuccessMentorix Pvt. Ltd. and is not the official website of any university. We do not claim direct affiliation with the universities listed. University admissions, eligibility, program fees and final enrolment are determined by the respective university. Students complete their official admission process through the university's authorized admission channels.",
