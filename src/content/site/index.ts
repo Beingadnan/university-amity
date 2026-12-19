@@ -175,8 +175,8 @@ export const SITE = {
   legalName: "SUCCESSMENTORIX PRIVATE LIMITED",
   cin: "U85500UP2026PTC244544",
   gstin: "09ABSCS8672C1ZO",
-  phone: "917267919626",
-  email: "director@successmentorix.com",
+  phone: "918112592546",
+  email: "info@successmentorix.com",
   hours: "Monday to Saturday, 9:00 to 18:00 IST",
   registeredOffice: "12/279, Gandhi Nagar Shuklaganj, Netuwa, Gangaghat, Unnao, Uttar Pradesh 209861",
   /** Counselling office (confirmed current by the owner, 16 Dec 2026). */

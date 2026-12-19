@@ -359,13 +359,13 @@ export const counsellor = {
   company: "Success Mentorix",
   site: "https://www.successmentorix.com",
   /** Fill before launch: digits with country code, e.g. 919876543210. Buttons stay hidden while empty. */
-  phone: "917267919626",
+  phone: "918112592546",
   whatsapp: "",
   hours: "10am to 7pm, Monday to Saturday",
   /** Fill before launch (exactly as on the GST certificate / incorporation papers). Rows stay hidden while empty. */
   legalName: "SUCCESSMENTORIX PRIVATE LIMITED",
   gstin: "09ABSCS8672C1ZO",
-  email: "director@successmentorix.com",
+  email: "info@successmentorix.com",
   founded: "2022",
   /** Registered office exactly as on the GST certificate (REG-06, GSTIN above). Keep identical everywhere: Google Ads billing, advertiser verification, website. */
   offices: [
