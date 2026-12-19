@@ -1,4 +1,5 @@
 "use client";
+import { AMITY_BASE } from "@/content/programmes";
 
 import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -189,7 +190,7 @@ export default function QuickLeadForm({ programme, choices, heading, subheading,
           sessionStorage.removeItem(CONVERSION_PHONE_KEY);
         }
       } catch {}
-      router.push(`/thank-you?p=${encodeURIComponent(current.slug)}`);
+      router.push(`${AMITY_BASE}/thank-you?p=${encodeURIComponent(current.slug)}`);
     } catch {
       setError({ field: "form", message: "No connection. Check your internet and try again." });
       setBusy(false);

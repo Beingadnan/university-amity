@@ -1,0 +1,660 @@
+[
+ {
+  "slug": "amity-university",
+  "key": "amity",
+  "name": "Amity University Online",
+  "about": "Amity University Online offers UGC-accredited online degrees, diplomas, and certifications in India, providing learners with a digitally advanced platform and globally recognized education designed to meet modern industry needs and support career growth.",
+  "location": "Noida / Pan India",
+  "feesFrom": "₹19,200/sem",
+  "mode": "100% Online",
+  "chips": [
+   "NAAC A+",
+   "UGC-DEB Entitled",
+   "Est. 2005"
+  ],
+  "accreditations": [
+   "NAAC A+",
+   "WES",
+   "AICTE",
+   "AIU",
+   "UGC DEB"
+  ],
+  "why": [
+   "Global exposure through renowned international faculty members and industry leaders from across the globe",
+   "Programs at Amity University Online hold full credential accreditation from WES in both the US and Canada"
+  ],
+  "feeTables": [
+   {
+    "title": "Undergraduate (UG)",
+    "rows": [
+     {
+      "name": "BCA (Computer Applications)",
+      "programme": "online-bca-amity-university",
+      "total": 175000,
+      "oneTime": 154000,
+      "semester": 29200,
+      "annual": 55420
+     },
+     {
+      "name": "BCA (HCLTech / TCS iON specialisations)",
+      "programme": null,
+      "total": 250000,
+      "oneTime": 220000,
+      "semester": 41700,
+      "annual": 79170
+     },
+     {
+      "name": "BCA (KPMG Applied Data Engineering)",
+      "programme": null,
+      "total": 230000,
+      "oneTime": 202400,
+      "semester": 38400,
+      "annual": 72840
+     },
+     {
+      "name": "BCA (FinTech & AI)",
+      "programme": null,
+      "total": 275000,
+      "oneTime": 242000,
+      "semester": 45900,
+      "annual": 87090
+     },
+     {
+      "name": "BBA (Bachelor of Business Admin)",
+      "programme": "online-bba-amity-university",
+      "total": 199000,
+      "oneTime": 175120,
+      "semester": 33200,
+      "annual": 63020
+     },
+     {
+      "name": "BBA (HCLTech Data Analytics)",
+      "programme": null,
+      "total": 250000,
+      "oneTime": 220000,
+      "semester": 41700,
+      "annual": 79170
+     },
+     {
+      "name": "BBA (KPMG Business Analytics)",
+      "programme": null,
+      "total": 230000,
+      "oneTime": 202400,
+      "semester": 38400,
+      "annual": 72840
+     },
+     {
+      "name": "B.Com (Bachelor of Commerce)",
+      "programme": "online-bcom-amity-university",
+      "total": 115000,
+      "oneTime": 101200,
+      "semester": 19200,
+      "annual": 36420
+     },
+     {
+      "name": "B.Com (Honours)",
+      "programme": null,
+      "total": 175000,
+      "oneTime": 154000,
+      "semester": 29200,
+      "annual": 55420
+     },
+     {
+      "name": "B.Com (ACCA – International Finance & Accounting)",
+      "programme": null,
+      "total": 275000,
+      "oneTime": 242000,
+      "semester": 45900,
+      "annual": 87090
+     },
+     {
+      "name": "BA (Bachelor of Arts)",
+      "programme": "online-ba-amity-university",
+      "total": 115000,
+      "oneTime": 101200,
+      "semester": 19200,
+      "annual": 36420
+     },
+     {
+      "name": "BA (Hindi Medium)",
+      "programme": null,
+      "total": 90000,
+      "oneTime": 90000,
+      "semester": null,
+      "annual": 30000
+     },
+     {
+      "name": "BA (Journalism & Mass Communication)",
+      "programme": null,
+      "total": 190000,
+      "oneTime": 167200,
+      "semester": 31700,
+      "annual": 60170
+     },
+     {
+      "name": "B.Com (Hindi Medium)",
+      "programme": null,
+      "total": 90000,
+      "oneTime": 90000,
+      "semester": null,
+      "annual": 30000
+     }
+    ]
+   },
+   {
+    "title": "Postgraduate (PG)",
+    "rows": [
+     {
+      "name": "Online MBA",
+      "programme": "mba-amity-university",
+      "total": 225000,
+      "oneTime": 207000,
+      "semester": 56300,
+      "annual": 106880
+     },
+     {
+      "name": "Online MBA (Dual Specialization)",
+      "programme": null,
+      "total": 329000,
+      "oneTime": 302680,
+      "semester": 82300,
+      "annual": 156280
+     },
+     {
+      "name": "Online MBA (International Finance – ACCA)",
+      "programme": null,
+      "total": 329000,
+      "oneTime": 302680,
+      "semester": 82300,
+      "annual": 156280
+     },
+     {
+      "name": "Online MBA (Hospital & Healthcare Management)",
+      "programme": null,
+      "total": 329000,
+      "oneTime": 302680,
+      "semester": 82300,
+      "annual": 156280
+     },
+     {
+      "name": "Online MCA",
+      "programme": "online-mca-amity-university",
+      "total": 199000,
+      "oneTime": 183080,
+      "semester": 49800,
+      "annual": 94530
+     },
+     {
+      "name": "Online MCA (Cyber Security / Software Engg / ML & AI / FinTech / AR-VR)",
+      "programme": null,
+      "total": 275000,
+      "oneTime": 253000,
+      "semester": 68800,
+      "annual": 130630
+     },
+     {
+      "name": "Online M.Com (Financial Management)",
+      "programme": "online-mcom-amity-university",
+      "total": 150000,
+      "oneTime": 138000,
+      "semester": 37500,
+      "annual": 71250
+     },
+     {
+      "name": "Online MA (Public Policy & Governance)",
+      "programme": "online-ma-amity-university",
+      "total": 150000,
+      "oneTime": 138000,
+      "semester": 37500,
+      "annual": 71250
+     },
+     {
+      "name": "Online MA (Journalism & Mass Communication)",
+      "programme": null,
+      "total": 190000,
+      "oneTime": 174800,
+      "semester": 47500,
+      "annual": 90250
+     },
+     {
+      "name": "Online M.Sc (Data Science)",
+      "programme": null,
+      "total": 275000,
+      "oneTime": 253000,
+      "semester": 68800,
+      "annual": 130630
+     }
+    ]
+   },
+   {
+    "title": "Integrated UG + PG",
+    "rows": [
+     {
+      "name": "BBA + MBA",
+      "programme": null,
+      "total": 402800,
+      "oneTime": 370570,
+      "semester": 67200,
+      "annual": 127560
+     },
+     {
+      "name": "B.Com + MBA",
+      "programme": null,
+      "total": 323000,
+      "oneTime": 297160,
+      "semester": 53900,
+      "annual": 102290
+     },
+     {
+      "name": "BCA + MCA",
+      "programme": null,
+      "total": 355300,
+      "oneTime": 326870,
+      "semester": 59300,
+      "annual": 112510
+     }
+    ]
+   }
+  ],
+  "feeNote": "Note: General fee, July 2026 session. No registration or exam fee.",
+  "admission": [
+   {
+    "title": "Application Form",
+    "text": "Click Apply Now and fill basic academic & personal details."
+   },
+   {
+    "title": "Document Verification",
+    "text": "Upload 10th, 12th, or Graduation marksheets with government ID."
+   },
+   {
+    "title": "Fee Payment",
+    "text": "Choose full payment discount or simple 0% interest semester installment."
+   },
+   {
+    "title": "Student Portal (LMS) Access",
+    "text": "Receive student ID, portal login, and study materials immediately."
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is Amity Online degree valid for UPSC and government jobs?",
+    "a": "Yes, absolutely. Amity Online is accredited by NAAC with an 'A+' grade and entitled by UGC-DEB. Its degrees have equal validity to traditional regular degrees for UPSC, SSC, banking, state PSCs, and overseas studies."
+   },
+   {
+    "q": "How are exams conducted at Amity University Online?",
+    "a": "All semester examinations are conducted 100% online through an AI-proctored secure portal. You can schedule and appear for exams from home with a computer and stable internet connection."
+   },
+   {
+    "q": "Can I pay the tuition fee in monthly installments?",
+    "a": "Yes! Amity Online offers easy semester payment plans as well as 0% interest No-Cost EMI options starting from as low as ₹3,500/month."
+   },
+   {
+    "q": "Are live lectures recorded for later viewing?",
+    "a": "Yes. All live sessions are recorded and archived in your Learning Management System (LMS) portal so you can watch them anytime, anywhere at your convenience."
+   }
+  ],
+  "title": "Amity University Online Fees 2027: Courses & Admission",
+  "desc": "Amity University Online fees 2027: MBA, BCA, MCA, BBA & B.Com from ₹19,200/sem. NAAC A+, UGC-DEB entitled. Fee structure & admission process."
+ },
+ {
+  "slug": "manipal-university-jaipur",
+  "key": "muj",
+  "name": "Manipal University Jaipur",
+  "about": "Online Manipal University is a division of the prestigious Manipal University Jaipur (MUJ). UGC authorized and NAAC A++ accredited, it delivers career-focused online degrees with 13+ specializations and free Coursera access.",
+  "location": "Jaipur, Rajasthan",
+  "feesFrom": "₹16,500/sem",
+  "mode": "100% Online",
+  "chips": [
+   "NAAC A++",
+   "UGC-DEB Entitled",
+   "Est. 2011"
+  ],
+  "accreditations": [
+   "NAAC A++",
+   "UGC DEB",
+   "AICTE",
+   "NBA",
+   "WES",
+   ""
+  ],
+  "why": [
+   "UGC-entitled state private university with highest NAAC A++ rating",
+   "13 Career-Focused electives including Analytics, FinTech, and Digital Marketing",
+   "Free access to Coursera for Campus certification programs",
+   "Prestigious Manipal global alumni network of over 300,000 leaders"
+  ],
+  "feeTables": [
+   {
+    "title": "Undergraduate (UG)",
+    "rows": [
+     {
+      "name": "BCA",
+      "programme": "online-bca-manipal-university-jaipur",
+      "total": 139500,
+      "oneTime": 23250,
+      "semester": null,
+      "annual": null
+     },
+     {
+      "name": "BBA",
+      "programme": "online-bba-manipal-university-jaipur",
+      "total": 139500,
+      "oneTime": 23250,
+      "semester": null,
+      "annual": null
+     },
+     {
+      "name": "B.Com",
+      "programme": "online-bcom-manipal-university-jaipur",
+      "total": 99000,
+      "oneTime": 16500,
+      "semester": null,
+      "annual": null
+     }
+    ]
+   },
+   {
+    "title": "Postgraduate (PG)",
+    "rows": [
+     {
+      "name": "MBA",
+      "programme": "online-mba-manipal-university-jaipur",
+      "total": 180000,
+      "oneTime": 45000,
+      "semester": null,
+      "annual": null
+     },
+     {
+      "name": "MCA",
+      "programme": "online-mca-manipal-university-jaipur",
+      "total": 158000,
+      "oneTime": 39500,
+      "semester": null,
+      "annual": null
+     },
+     {
+      "name": "M.Com",
+      "programme": "online-mcom-manipal-university-jaipur",
+      "total": 108000,
+      "oneTime": 27000,
+      "semester": null,
+      "annual": null
+     },
+     {
+      "name": "MA (J&MC)",
+      "programme": "online-ma-manipal-university-jaipur",
+      "total": 140000,
+      "oneTime": 35000,
+      "semester": null,
+      "annual": null
+     }
+    ]
+   }
+  ],
+  "feeNote": "Note: Registration fee: ₹500. No separate exam fee.",
+  "admission": [
+   {
+    "title": "Select your preferred program and register online",
+    "text": ""
+   },
+   {
+    "title": "Upload required qualification certificates for eligibility check",
+    "text": ""
+   },
+   {
+    "title": "Pay application/semester fee securely with multiple EMI options",
+    "text": ""
+   },
+   {
+    "title": "Get access to learning platform, live webinar schedule, and Coursera bundle",
+    "text": ""
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Does Online Manipal provide career support?",
+    "a": "Yes, MUJ Online provides full placement assistance including resume building, mock interviews, career mentoring, and direct interview opportunities with over 300+ recruiters."
+   },
+   {
+    "q": "Is Manipal Online MBA recognized by WES for abroad visas?",
+    "a": "Yes, Manipal University Jaipur is approved by WES, ensuring seamless credential evaluation for higher studies or immigration in the US and Canada."
+   }
+  ],
+  "title": "Manipal University Jaipur Online Fees 2027 & Courses",
+  "desc": "Manipal University Jaipur Online fees 2027: MBA, BCA, MCA, BBA & B.Com from ₹16,500/sem. NAAC A++, UGC-DEB entitled. Fee structure & admission process."
+ },
+ {
+  "slug": "sikkim-manipal-university",
+  "key": "smu",
+  "name": "Sikkim Manipal University",
+  "about": "Established in 1995, Sikkim Manipal University (SMU) aims to strengthen education and skill development, especially in the Northeast. NAAC A+ accredited and UGC-entitled, SMU offers affordable online degree programs.",
+  "location": "Gangtok, Sikkim",
+  "feesFrom": "₹12,500/sem",
+  "mode": "100% Online",
+  "chips": [
+   "NAAC A+",
+   "UGC-DEB Entitled",
+   "Est. 1995"
+  ],
+  "accreditations": [
+   "UGC DEB",
+   "NAAC A+",
+   "AICTE",
+   "AIU",
+   ""
+  ],
+  "why": [
+   "Established in 1995 in partnership with the Manipal Pai Foundation",
+   "Over 28 years of trusted academic excellence",
+   "5,00,000+ alumni network working across global organizations"
+  ],
+  "feeTables": [
+   {
+    "title": "Undergraduate (UG)",
+    "rows": [
+     {
+      "name": "B.Com",
+      "programme": "online-bcom-sikkim-manipal-university",
+      "total": 75000,
+      "oneTime": 12500,
+      "semester": 25000,
+      "annual": null
+     },
+     {
+      "name": "BA",
+      "programme": "online-ba-sikkim-manipal-university",
+      "total": 75000,
+      "oneTime": 12500,
+      "semester": 25000,
+      "annual": null
+     }
+    ]
+   },
+   {
+    "title": "Postgraduate (PG)",
+    "rows": [
+     {
+      "name": "MBA",
+      "programme": "online-mba-sikkim-manipal-university",
+      "total": 120000,
+      "oneTime": 30000,
+      "semester": 60000,
+      "annual": null
+     },
+     {
+      "name": "MCA",
+      "programme": "online-mca-sikkim-manipal-university",
+      "total": 110000,
+      "oneTime": 27500,
+      "semester": 55000,
+      "annual": null
+     },
+     {
+      "name": "MA (English / Sociology / Political Science)",
+      "programme": "online-ma-sikkim-manipal-university",
+      "total": 75000,
+      "oneTime": 18750,
+      "semester": 37500,
+      "annual": null
+     },
+     {
+      "name": "Online M.Com",
+      "programme": null,
+      "total": 75000,
+      "oneTime": 18750,
+      "semester": 37500,
+      "annual": null
+     }
+    ]
+   }
+  ],
+  "feeNote": "Note: Registration fee: ₹500. No separate exam fee.",
+  "admission": [
+   {
+    "title": "Choose your degree program and check eligibility",
+    "text": ""
+   },
+   {
+    "title": "Fill the online registration form and upload clear scanned certificates",
+    "text": ""
+   },
+   {
+    "title": "Complete fee verification and secure your seat",
+    "text": ""
+   },
+   {
+    "title": "Receive LMS login credentials with 24/7 student support",
+    "text": ""
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is SMU online degree recognized for employment?",
+    "a": "Yes, Sikkim Manipal University degrees are recognized by UGC, AICTE, and AIU, making them fully accepted for private corporate jobs as well as government examinations."
+   },
+   {
+    "q": "Do I need to visit the campus for exams?",
+    "a": "No, exams and academic sessions are conducted completely online, making it ideal for working professionals."
+   }
+  ],
+  "title": "Sikkim Manipal University Online Fees 2027 & Courses",
+  "desc": "Sikkim Manipal University Online fees 2027: MBA, MCA, B.Com, BA & MA from ₹12,500/sem. NAAC A+, UGC-DEB entitled. Fee structure & admission process."
+ },
+ {
+  "slug": "uttaranchal-university",
+  "key": "uttaranchal",
+  "name": "Uttaranchal University",
+  "about": "Established in 2013, Uttaranchal University, located in Dehradun, Uttarakhand, is recognized by NAAC as an esteemed institution offering quality higher education through affordable online programs.",
+  "location": "Dehradun, Uttarakhand",
+  "feesFrom": "₹10,200/sem",
+  "mode": "100% Online",
+  "chips": [
+   "NAAC A+",
+   "UGC-DEB Entitled",
+   "Est. 2013"
+  ],
+  "accreditations": [
+   "UGC",
+   "AICTE",
+   "NAAC A+",
+   "AIU",
+   "WES",
+   "ISO 9001",
+   "UNAI",
+   "ASSOCHAM"
+  ],
+  "why": [
+   "NAAC A+ Accredited premier university in Dehradun, Uttarakhand",
+   "Online degrees officially recognized by UGC & AICTE for govt & corporate jobs",
+   "Pocket-friendly fee structure with semester fees starting from ₹10,200",
+   "Comprehensive LMS with high-quality recorded lectures and e-books"
+  ],
+  "feeTables": [
+   {
+    "title": "Undergraduate (UG)",
+    "rows": [
+     {
+      "name": "BCA",
+      "programme": "online-bca-uttaranchal-university",
+      "total": 120000,
+      "oneTime": 96000,
+      "semester": 17000,
+      "annual": 32000
+     },
+     {
+      "name": "BBA",
+      "programme": "online-bba-uttaranchal-university",
+      "total": 120000,
+      "oneTime": 96000,
+      "semester": 17000,
+      "annual": 32000
+     },
+     {
+      "name": "BA",
+      "programme": "online-ba-uttaranchal-university",
+      "total": 72000,
+      "oneTime": 55200,
+      "semester": 10200,
+      "annual": 18400
+     }
+    ]
+   },
+   {
+    "title": "Postgraduate (PG)",
+    "rows": [
+     {
+      "name": "MBA",
+      "programme": "online-mba-uttaranchal-university",
+      "total": 140000,
+      "oneTime": 94000,
+      "semester": 24500,
+      "annual": 47000
+     },
+     {
+      "name": "MCA",
+      "programme": "online-mca-uttaranchal-university",
+      "total": 120000,
+      "oneTime": 92000,
+      "semester": 24000,
+      "annual": 46000
+     }
+    ]
+   }
+  ],
+  "feeNote": "Note: No registration fee. Exam fee: ₹2,500 per semester.",
+  "admission": [
+   {
+    "title": "Select your course and complete digital registration on the portal",
+    "text": ""
+   },
+   {
+    "title": "Verify contact information and mobile OTP",
+    "text": ""
+   },
+   {
+    "title": "Submit academic credentials and identification documents",
+    "text": ""
+   },
+   {
+    "title": "Pay the initial semester fee or apply for 0% interest EMI",
+    "text": ""
+   },
+   {
+    "title": "Receive your student registration number and start learning",
+    "text": ""
+   }
+  ],
+  "faqs": [
+   {
+    "q": "What are the advantages of Uttaranchal University Online?",
+    "a": "Uttaranchal University offers UGC and AICTE recognized programs with NAAC A+ accreditation at an extremely competitive cost, making quality education accessible to all."
+   },
+   {
+    "q": "Is Online MBA at Uttaranchal University good for career growth?",
+    "a": "Yes, the 2-year Online MBA is AICTE approved, covers industry-relevant management fundamentals, and connects students with corporate placement opportunities across IT, BFSI, and FMCG sectors."
+   }
+  ],
+  "title": "Uttaranchal University Online Fees 2027: Courses & Admission",
+  "desc": "Uttaranchal University Online fees 2027: MBA, BCA, MCA, BBA & BA from ₹10,200/sem. NAAC A+, UGC-DEB entitled. Fee structure & admission process."
+ }
+]

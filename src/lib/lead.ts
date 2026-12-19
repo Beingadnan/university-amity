@@ -1,4 +1,5 @@
 import { bySlug, type Level } from "@/content/programmes";
+import { DEGREES, programmeBySlug, universityBySlug } from "@/content/site";
 import { normalisePhone, phoneProblem } from "@/lib/phone";
 
 export { normalisePhone };
@@ -22,6 +23,10 @@ export type Lead = {
   name: string;
   phone: string;
   tracking: Partial<Record<(typeof TRACKING_KEYS)[number], string>>;
+  /** "site" for successmentorix.com forms; absent for the Amity pages. */
+  source?: "site";
+  /** Filled for site leads: university name, programme short name and level. */
+  site?: { university: string; courseName: string; level: string; page: string };
 };
 
 export type ValidationResult = { ok: true; lead: Lead; spam: boolean } | { ok: false; field: string; message: string };
@@ -37,6 +42,8 @@ export function validateLead(body: unknown): ValidationResult {
   if (!body || typeof body !== "object") return { ok: false, field: "form", message: "The form could not be read." };
   const b = body as Record<string, unknown>;
   const spam = str(b.company, 200).length > 0;
+
+  if (b.source === "site") return validateSiteLead(b, spam);
 
   const programme = bySlug[str(b.course, 80)];
   if (!programme) return { ok: false, field: "course", message: "Choose a programme." };
@@ -68,6 +75,57 @@ export function validateLead(body: unknown): ValidationResult {
   }
 
   return { ok: true, spam, lead: { course: programme.slug, specialisation, qualification, start, name, phone, tracking } };
+}
+
+export const NOT_SURE_COURSE = "not-sure";
+
+/** Main-site form: degree (or a specific programme), optional university, name, phone, consent. */
+function validateSiteLead(b: Record<string, unknown>, spam: boolean): ValidationResult {
+  const course = str(b.course, 80);
+  const programme = programmeBySlug[course];
+  const degree = programme ? DEGREES.find((d) => d.key === programme.degree) : DEGREES.find((d) => d.key === course);
+  if (!programme && !degree && course !== NOT_SURE_COURSE) return { ok: false, field: "course", message: "Choose a programme." };
+
+  const uniSlug = programme ? programme.university : str(b.university, 80);
+  if (uniSlug && !universityBySlug[uniSlug]) return { ok: false, field: "university", message: "Choose a university." };
+
+  const name = str(b.name, 60).replace(/\s+/g, " ");
+  if (!NAME_RE.test(name)) return { ok: false, field: "name", message: "Enter your name in letters, as on your marksheet." };
+
+  const phone = normalisePhone(str(b.phone, 20));
+  const phoneErr = phoneProblem(phone);
+  if (phoneErr) return { ok: false, field: "phone", message: phoneErr };
+
+  if (b.consent !== true) return { ok: false, field: "consent", message: "Tick the box so a counsellor may call you." };
+
+  const tracking: Lead["tracking"] = {};
+  const t = (b.tracking && typeof b.tracking === "object" ? b.tracking : {}) as Record<string, unknown>;
+  for (const k of TRACKING_KEYS) {
+    const v = str(t[k], 300);
+    if (v) tracking[k] = v;
+  }
+  const page = str(b.page, 120).startsWith("/") ? str(b.page, 120) : "";
+
+  return {
+    ok: true,
+    spam,
+    lead: {
+      course: course,
+      specialisation: "",
+      qualification: "",
+      start: "",
+      name,
+      phone,
+      tracking,
+      source: "site",
+      site: {
+        university: uniSlug ? universityBySlug[uniSlug].name : "Not decided",
+        courseName: degree ? degree.short : "Not sure yet",
+        level: degree ? degree.level : "",
+        page,
+      },
+    },
+  };
 }
 
 /**

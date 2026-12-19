@@ -1,4 +1,5 @@
 "use client";
+import { AMITY_BASE, amityPath } from "@/content/programmes";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -13,7 +14,7 @@ const FIRST_DELAY_MS = 20_000;
 const REPEAT_DELAY_MS = 40_000;
 const MAX_SHOWS = Infinity;
 const SHOWN_KEY = "sm_popup_shown";
-const SKIP_PATHS = ["/thank-you", "/privacy", "/about", "/contact", "/terms"];
+const SKIP_PATHS = ["/thank-you", "/privacy", "/about", "/contact", "/terms"].map((p) => `${AMITY_BASE}${p}`);
 
 function read(key: string): string | null {
   try {
@@ -36,7 +37,7 @@ export default function LeadPopup({ choices, otp, otpVia }: Props) {
   const pathname = usePathname() || "/";
   const ref = useRef<HTMLDialogElement>(null);
   const [mounted, setMounted] = useState(false);
-  const programme = choices.find((c) => pathname === `/${c.slug}`);
+  const programme = choices.find((c) => pathname === amityPath(c.slug));
   const skip = SKIP_PATHS.some((p) => pathname.startsWith(p));
 
   useEffect(() => {
@@ -88,7 +89,7 @@ export default function LeadPopup({ choices, otp, otpVia }: Props) {
         <h2 id="leadpop-h" className="leadpop__h">Speak to an admission counsellor</h2>
         <ul className="leadpop__ticks">
           <li>No-cost EMI</li>
-          <li>Placement assistance</li>
+          <li>Fees as published by the university</li>
           <li>Free counselling</li>
         </ul>
         {mounted && (

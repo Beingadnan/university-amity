@@ -1,4 +1,5 @@
 "use client";
+import { amityPath } from "@/content/programmes";
 
 import Link from "next/link";
 import { useId, useMemo, useRef, useState } from "react";
@@ -146,7 +147,7 @@ export default function ProgrammeFinder({ programmes, head }: Props) {
                     <b>{inr(r.emi)}</b><span>a month, or {inr(r.oneTime)} once</span>
                   </div>
                   <div className="qres__act">
-                    <Link className="pillbtn pillbtn--line" href={`/${r.slug}`}>
+                    <Link className="pillbtn pillbtn--line" href={amityPath(r.slug)}>
                       Fees and eligibility<span className="sr-only"> for Online {r.short}</span>
                     </Link>
                     <button type="button" className="pillbtn pillbtn--gold" onClick={() => ask(r.slug)}>

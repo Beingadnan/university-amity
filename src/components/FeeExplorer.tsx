@@ -1,4 +1,5 @@
 "use client";
+import { amityPath } from "@/content/programmes";
 
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
@@ -122,7 +123,7 @@ export default function FeeExplorer({ rows }: { rows: FeeRow[] }) {
                 {save > 0 ? <em>{inr(save)}</em> : <span className="fx__nosave">No saving</span>}
               </span>
               <span role="cell" className="fx__go">
-                <Link href={`/${r.slug}`} aria-label={`Online ${r.short} fees and eligibility`}>
+                <Link href={amityPath(r.slug)} aria-label={`Online ${r.short} fees and eligibility`}>
                   <Icon name="arrow" size={18} />
                 </Link>
               </span>

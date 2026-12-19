@@ -1,4 +1,5 @@
 "use client";
+import { amityPath } from "@/content/programmes";
 
 import { useId, useRef, useState } from "react";
 import Link from "next/link";
@@ -100,7 +101,7 @@ export default function ProgrammeShelf({ groups, head }: { groups: ShelfGroup[];
                     <s><span className="sr-only">instead of the list price of </span>{c.listPrice}</s>
                   </p>
                   <p className="pcard__save">You save {c.saving} paying once</p>
-                  <Link className="pillbtn pcard__cta" href={`/${c.slug}`}>
+                  <Link className="pillbtn pcard__cta" href={amityPath(c.slug)}>
                     See fees and eligibility<span className="sr-only"> for Online {c.short}</span> <Icon name="arrow" size={16} />
                   </Link>
                 </div>

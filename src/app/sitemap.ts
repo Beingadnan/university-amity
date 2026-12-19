@@ -1,15 +1,36 @@
 import type { MetadataRoute } from "next";
-import { programmes, SITE_URL, VERIFIED_ON } from "@/content/programmes";
+import { cities, compares, courses, programmes, SITE, universities } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date(VERIFIED_ON + "T00:00:00Z");
+  const lastModified = new Date(SITE.feesCheckedOn);
+  const u = (path: string, priority: number, changeFrequency: "weekly" | "monthly" | "yearly" = "weekly") => ({ url: `${SITE.url}${path}`, lastModified, changeFrequency, priority });
   return [
-    { url: `${SITE_URL}/`, lastModified, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE_URL}/fees`, lastModified, changeFrequency: "weekly", priority: 0.9 },
-    ...programmes.map((p) => ({ url: `${SITE_URL}/${p.slug}`, lastModified, changeFrequency: "weekly" as const, priority: 0.8 })),
-    { url: `${SITE_URL}/about`, lastModified, changeFrequency: "monthly", priority: 0.4 },
-    { url: `${SITE_URL}/contact`, lastModified, changeFrequency: "monthly", priority: 0.4 },
-    { url: `${SITE_URL}/terms`, lastModified, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${SITE_URL}/privacy`, lastModified, changeFrequency: "yearly", priority: 0.2 },
+    u("/", 1),
+    u("/universities", 0.9),
+    u("/courses", 0.9),
+    u("/compare", 0.7),
+    u("/find-programs", 0.6),
+    u("/cgpa-to-percentage-calculator", 0.5),
+    u("/top-universities", 0.8),
+    ...courses.map((x) => u(`/top-universities/${x.slug}`, 0.8)),
+    u("/scholarship", 0.6),
+    u("/roi-calculator", 0.5),
+    u("/college-predictor", 0.6),
+    u("/faqs", 0.5, "monthly"),
+    u("/question-answer", 0.5, "monthly"),
+    ...universities.map((x) => u(`/universities/${x.slug}`, 0.9)),
+    ...courses.map((x) => u(`/courses/${x.slug}`, 0.9)),
+    ...programmes.map((x) => u(`/courses/${x.slug}`, 0.8)),
+    ...compares.map((x) => u(`/compare/${x.slug}`, 0.7)),
+    ...cities.map((x) => u(`/online-degrees/${x.slug}`, 0.6)),
+    u("/career-counselling", 0.6, "monthly"),
+    u("/about", 0.4, "monthly"),
+    u("/contact", 0.4, "monthly"),
+    u("/collaborate", 0.3, "monthly"),
+    u("/disclaimer", 0.2, "yearly"),
+    u("/privacy", 0.2, "yearly"),
+    u("/terms", 0.2, "yearly"),
+    u("/refund", 0.2, "yearly"),
+    u("/sitemap", 0.2, "monthly"),
   ];
 }

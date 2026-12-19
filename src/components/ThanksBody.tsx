@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { bySlug, counsellor, inr, offer } from "@/content/programmes";
+import { bySlug, counsellor, inr, offer, AMITY_BASE } from "@/content/programmes";
 import Icon from "./Icon";
 import Offer from "./Offer";
 
@@ -66,7 +66,7 @@ export default function ThanksBody() {
           <Link className="pillbtn pillbtn--line" href={p ? `/${p.slug}` : "/"}>
             {p ? `Back to the ${p.short}` : "Back to programmes"}
           </Link>
-          <Link className="thanks__link" href="/fees">See all fees</Link>
+          <Link className="thanks__link" href={`${AMITY_BASE}/fees`}>See all fees</Link>
         </div>
       </div>
     </div>

@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
   if (result.spam) return json(200, { ok: true });
 
   const { lead } = result;
-  if (otpEnabled() && !isVerified(req.cookies.get(OTP_COOKIE)?.value, lead.phone)) {
+  if (lead.source !== "site" && otpEnabled() && !isVerified(req.cookies.get(OTP_COOKIE)?.value, lead.phone)) {
     return json(403, { error: "Verify your mobile number with the OTP first.", field: "otp" });
   }
   if (!rateLimit(`phone:${lead.phone}`, 3, ONE_DAY)) {
@@ -65,15 +65,17 @@ export async function POST(req: NextRequest) {
     return json(503, { error: "We could not save your request just now. Please try again in a minute." });
   }
 
-  const programme = bySlug[lead.course];
   const leadId = `WEB-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+  const programme = lead.source === "site" ? null : bySlug[lead.course];
+  const { site, ...base } = lead;
   const payload = {
     secret,
     lead: {
-      ...lead,
-      university: "Amity",
-      level: programme.level,
-      courseName: programme.short,
+      ...base,
+      university: site ? site.university : "Amity",
+      level: site ? site.level : programme!.level,
+      courseName: site ? site.courseName : programme!.short,
+      ...(site ? { source: "successmentorix.com", page: site.page } : {}),
       receivedAt: new Date().toISOString(),
       leadId,
       otpVerified: otpEnabled(),

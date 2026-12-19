@@ -695,3 +695,4 @@ html:not(.js) .shelf__tabs { display: none; }
 /* Text instead of university / UGC logos on the certificate illustration */
 .cert__uni { font: 800 var(--text-base)/1.2 var(--font-display); color: var(--color-ink); }
 .cert__ugctext { font-weight: 700; font-size: 0.8rem; color: var(--color-ink-2); text-align: center; }
+.disclosure { margin: 0; padding: 6px var(--gutter, 16px); background: var(--color-paper-2); color: var(--color-ink); font-size: var(--text-xs); text-align: center; border-bottom: 1px solid var(--color-rule); }

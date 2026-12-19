@@ -1,68 +1,47 @@
-# DESIGN.md · Amity Online admissions site (Success Mentorix)
+# DESIGN.md · Success Mentorix (successmentorix.com)
 
-Brand source: `.hallmark/brand-spec.md` (read from amityonline.com, 11 Dec 2026). This file is the only source of colours, fonts and spacing; `src/app/tokens.css` implements it.
+The only source of colours, fonts and spacing for the main site. `src/app/(site)/sm.css` implements it. The Amity ad pages under `/amity` keep their own system in `docs/DESIGN-amity.md`.
 
 ## Idea
-A prospectus you can use: every Amity Online programme, its real fee and its rule for entry, laid out like a university index, with a counsellor one tap away.
+**Every fee in the open.** Success Mentorix is an independent counselling company that compares UGC-DEB entitled online degrees on their published figures. The page structure follows a comparison platform (mega-menu header, university, programme and course pages, compare tray, lead forms), and the figures are the heroes: fees set large in tabular numerals, the lowest figure in a row marked in saffron.
 
-## Colour
-- Paper `oklch(99% 0.004 257)` white; surfaces `--color-paper-2` and `--color-paper-3` (Amity pale blue).
-- Ink `oklch(32.3% 0.082 261.1)` Amity navy; night `oklch(25% 0.081 254.4)` for dark bands.
-- Accent `oklch(85.9% 0.175 88.9)` Amity gold: primary actions and key figures only. Never body text on white.
+## Rules that come from the business
+- Brand-first: the Success Mentorix logo leads every header. Universities are named in text; no university logo as a page header.
+- Only real data from `src/content/site/`. No invented student counts, reviews, rankings, awards or press. No countdowns, "seats filling" or expiring coupons.
+- Wording matches the partner agreement: independent counselling company, free for students, marketing fee from our education partner. Never "authorised admission partner" or "paid by the universities" (`SITE.howPaid`, `cleanClaims`).
+- Disclaimer in three places: a line under each hero, the footer, and `/disclaimer`.
+
+## Colour (OKLCH)
+- Paper white. Surfaces `--sm-paper-2` `oklch(97.2% 0.006 255)` (pale grey sections) and `--sm-paper-3` `oklch(93.5% 0.012 255)`.
+- Ink `oklch(25% 0.06 255)`: navy, all body text. Ink-2 `oklch(38% 0.05 255)`, muted `oklch(50% 0.03 255)`.
+- Navy band `oklch(28% 0.075 255)` (#13284B) only for the header, hero, page heroes, closing band and footer. Every other section is white or pale grey.
+- Saffron `oklch(78% 0.16 70)` (#F5A524): primary buttons, the lowest figure in a comparison, the active state of tabs. Text on saffron is ink. Never saffron text on paper.
+- Saffron-soft `oklch(95% 0.04 70)` for the highlighted row of a fee table.
+- Rule `oklch(88% 0.02 280)`; focus ring `oklch(55% 0.18 270)`; success `oklch(50% 0.12 150)`; error `oklch(52% 0.19 27)`.
 
 ## Type
-- Inter (400/600/800) for display and body, loaded with next/font. Headings 800, one colour per heading.
-- Body 16px minimum; labels in sentence case, no tracked capitals, no eyebrows.
+- Display: **Rethink Sans** 700 (headings, figures in cards). Body: **Figtree** 400 and 600. Both from Google via `next/font`.
+- Body 16px minimum, line height 1.55. Headings one weight, one colour. Figures use `font-variant-numeric: tabular-nums`.
+- Labels, table heads and nav links: body face, a step smaller, sentence case, never tracked capitals, no eyebrows above headings.
 
 ## Shape and space
-- Radius: 24px cards (`--radius-card`), 10px inputs, pills for buttons and segmented tabs.
-- Container: 80% of the screen from 64rem up, capped at 1440px; full width with gutters `clamp(16px, 3vw, 40px)` below 64rem; section rhythm from `--section-gap-s`.
-- Soft tints (`--color-*-soft`) give each programme family its own card colour: Management gold, Computing blue, Science teal, Commerce green, Arts and media violet, Policy rose.
-
-## Programme cards (home)
-- Segmented tabs: After graduation / After 12th, with counts. Both groups stay visible without scripting.
-- Card top: flat soft tint of the family colour (no gradients) with a degree tile (MBA, M.Sc., B.Com), name, short hook, EMI as the big figure with a per-day figure, one-time price beside the struck list price, "You save ₹…" in green text (no badge), and a "See fees and eligibility" link.
-- Card body: label and value rows split by thin rules (Duration, Specialisations or Recognition, Payment), no checkmark lists; then "Get free counselling for …", which fills the hero form.
-- Every figure comes from `src/content/programmes.ts`; hooks describe the subject, never an outcome.
-
-## Programme finder (home)
-- Two-column quiz in one card: navy side panel with the heading and a three-step tracker (gold dot for the current step, a check plus the chosen answer for done steps); white side asks one question at a time.
-- Answers are full-width option buttons with a one-line explanation and a number key (1 to 6 work on a keyboard). Picking an answer moves straight to the next step; a gold bar on top shows progress.
-- Result: degree tile, name, EMI and one-time fee, "Fees and eligibility" and a gold "Get free counselling" that fills the hero form. When Amity has no degree in that subject at that level, say so and show the nearest ones.
-
-## Why Amity (home)
-- Navy band with a bento of tiles: one gold stat tile (2,50,000+ learners, count-up, with countries, hiring partners and years), then tiles that each pair a small drawn interface (degree card, accreditation chips, AI tutor chat, class schedule, career tools) with a heading and one line, and a #8 QS rank tile.
-- Every figure is Amity's own published claim from `amityFacts` in `src/content/programmes.ts`. Drawings show features, never real students, names or results.
-- Count-ups render the final number on the server and animate only when scrolled into view, never under reduced motion.
-
-## Counsellor steps (home)
-- Four steps in a row, joined by a dashed line between numbered navy dots (the last dot gold). Each step: title, one line, and a small drawing of that step (fee comparison from real programme data, document checklist, "Application submitted" on amityonline.com, a counsellor follow-up message). Rows line up with CSS subgrid.
-- Under it, one gold "Talk to a counsellor, free" button to the hero form. States plainly that counselling is free and fees are paid to Amity.
-- Tablet: two columns. Mobile: a vertical timeline with the line on the left.
-
-## Fees page
-- Three headline facts computed from the data (lowest fee, lowest EMI, biggest one-time saving), the first in gold.
-- Fee explorer: plan picker (Pay once, Yearly, Per semester, Monthly EMI; navy when chosen) and level picker. Rows show what you pay each time, number of payments, Amity's effective total with the struck list price, and the saving in green ("No saving" for per semester). Mobile: each row becomes a card with labelled figures.
-- The full every-plan table stays in the HTML inside "See every plan in one table" for search engines and no-JS.
-
-## Specialisation picker (programme pages)
-- Chips grouped by theme (Core management, Data and technology, Global business, Industry, Leadership and pathways; anything else in "More options"); one group shows no headings. The chosen chip turns navy with a gold check.
-- A navy "Your pick" card names "Online MBA in …", shows duration and the standard EMI, warns that some specialisations cost more, and its gold button fills that specialisation into the enquiry form.
-- Phones and tablets: the card shrinks to name and button and stays pinned above the sticky counselling bar while scrolling the chips.
-
-## Footer
-- Navy. Top: a closing line ("Your Amity Online degree starts with one free call.") and the gold counselling button to #enquire.
-- Grid: Success Mentorix column (partner line in bold, full "not the official website" disclaimer, call and WhatsApp links when numbers are set), then After graduation, After 12th and Useful links.
-- Bottom bar: copyright, privacy policy, fee-check date. Under it a large faded "Success Mentorix" wordmark (never "Amity", so the site never reads as Amity's own).
-
-## Offers
-- The current Amity offer lives in `offer` in `src/content/programmes.ts` (headline, session, end date). It shows in the top bar (with an "Ends …" tag), as a gold pill in the hero, and as an "Early-bird" note above fee sections. Every place is wrapped in `<Offer>`, which hides it after the end date; the top bar falls back to the session line.
-- Never state a rupee saving for the offer unless Amity states it per plan; the counsellor confirms how it applies.
+- Container 1240px max, centred; gutters `clamp(16px, 4vw, 40px)`.
+- Radius: 14px cards, 10px inputs and small tiles, pills for buttons, chips and tabs.
+- Cards sit on paper with a 1px rule border; no shadows except the open mega menu and the compare tray (one soft shadow).
+- Section rhythm: `--sm-gap` `clamp(56px, 7vw, 96px)` between sections.
 
 ## Motion
-- One reveal per section (opacity + 12px rise), figure swaps in the fee planner, step bar in the form.
-- All of it off under `prefers-reduced-motion`.
+- None on scroll. No reveals, no count-ups, no carousels that move by themselves.
+- Only state changes: hover and pressed colours (150ms, colour and background only), the mega menu and the compare tray opening (opacity and transform, 150ms). All of it off under `prefers-reduced-motion`.
 
-## Pictures
-- Hero photo slot (`data-slot="hero"`); replace with Amity-approved or own photography.
-- Never invented testimonials, ratings or logos.
+## Components
+- **Header:** indigo bar with the SM logo and wordmark, "Programmes" and "Universities" mega menus, "Compare" with a count, phone link, saffron "Free counselling" button. On phones: logo, call icon and a menu button opening a full-height sheet.
+- **Mega menu (Programmes):** two columns, After graduation and After 12th, each degree with its university count and lowest total fee.
+- **Mega menu (Universities):** the four universities with NAAC grade and fees from.
+- **University card:** name, location, NAAC grade, fees from, programme count, "View university" and "Add to compare".
+- **Programme card:** degree short name, university, total fee large, EMI from, duration, "See fees and syllabus".
+- **Fee ladder:** for one degree, each university's total fee as a horizontal bar on a shared scale, lowest in saffron, the figure printed at the end of each bar. Degree tabs above.
+- **Compare tray:** fixed to the bottom once something is added, up to 3 universities, "Compare now" goes to `/compare?u=a,b,c`. Stored in `localStorage`; works without it.
+- **Lead form:** name, mobile, programme; consent text names Success Mentorix as the one who calls. Posts to `/api/lead` with `source: "site"`.
+- **FAQ:** native `<details>`; all answers in the HTML.
+- **Footer:** indigo; link directory (programmes, universities, comparisons, cities, company, legal), the business statement, legal name, CIN, GSTIN, registered office.

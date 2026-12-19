@@ -385,6 +385,11 @@ export function longDate(iso: string): string {
   return new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
 }
 
+export const AMITY_BASE = "/amity";
+/** Public address of an Amity programme page: /amity/mba for slug "online-mba". */
+export function amityPath(slug: string): string {
+  return `${AMITY_BASE}/${slug.replace(/^online-/, "")}`;
+}
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://online.successmentorix.com").replace(/\/$/, "");
 
 export type EligibilityOption = { label: string; qualification: string; verdict: string; tone: "yes" | "maybe" | "no" };
